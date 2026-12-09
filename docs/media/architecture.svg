@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Tessera runtime structure</title>
+  <desc>The control core admits contracts and hands an admitted plan to the audio-cadence core through a single-writer mailbox, adopted at a frame boundary. CPU0 kicks DSP workers on CPU1 and CPU2, which run EL0 plugin jobs in criticality-first EDF order under per-job budget timers. Each plugin has its own address space; output reaches the DAC sink through host-mapped buffers.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+    <style>
+      .t  { font-size: 15px; font-weight: 600; fill: #1f2328; }
+      .b  { font-size: 13px; fill: #424a53; }
+      .s  { font-size: 12px; fill: #57606a; }
+      .r  { font-size: 12px; fill: #cf222e; font-weight: 600; }
+      .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 5px; stroke-linejoin: round; }
+      .ln { stroke: #57606a; stroke-width: 1.6; fill: none; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="640" rx="12" fill="#ffffff"/>
+
+  <!-- EL1 region -->
+  <rect x="20" y="20" width="960" height="330" rx="10" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="36" y="44" class="t">EL1 · trusted kernel</text>
+  <text x="964" y="44" class="s" text-anchor="end">no Linux, no libc · ~20k lines of freestanding C + assembly</text>
+
+  <!-- CPU3 control -->
+  <rect x="40" y="64" width="280" height="150" rx="8" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="180" y="88" class="t" text-anchor="middle">CPU3 · control plane</text>
+  <text x="180" y="114" class="b" text-anchor="middle">serial shell (PL011 UART)</text>
+  <text x="180" y="134" class="b" text-anchor="middle">ELF load: bounds + ABI checks</text>
+  <text x="180" y="154" class="b" text-anchor="middle">FAT /sd · patch save / load</text>
+  <text x="180" y="174" class="b" text-anchor="middle">admission: replay worst-case frame</text>
+  <text x="180" y="198" class="r" text-anchor="middle">refuse → required vs available ticks</text>
+
+  <!-- plan mailbox -->
+  <rect x="345" y="96" width="290" height="86" rx="8" fill="#fff8c5" stroke="#9a6700"/>
+  <text x="490" y="120" class="t" text-anchor="middle">admitted plan</text>
+  <text x="490" y="144" class="b" text-anchor="middle">single-writer mailbox</text>
+  <text x="490" y="164" class="b" text-anchor="middle">adopted at a drained frame boundary</text>
+  <path d="M320 139 H343" class="ln" marker-end="url(#arr)"/>
+  <path d="M635 139 H658" class="ln" marker-end="url(#arr)"/>
+
+  <!-- CPU0 cadence -->
+  <rect x="660" y="64" width="300" height="150" rx="8" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="810" y="88" class="t" text-anchor="middle">CPU0 · audio cadence</text>
+  <text x="810" y="114" class="b" text-anchor="middle">frame tick from the generic timer</text>
+  <text x="810" y="134" class="b" text-anchor="middle">kicks workers, never waits on them</text>
+  <text x="810" y="154" class="b" text-anchor="middle">late job → shed, logged as a miss</text>
+  <text x="810" y="174" class="b" text-anchor="middle">publishes the frame to the DAC sink</text>
+
+  <!-- kick bus -->
+  <path d="M810 214 V227 H340" class="ln"/>
+  <path d="M340 227 V238" class="ln" marker-end="url(#arr)"/>
+  <path d="M820 227 V238" class="ln" marker-end="url(#arr)"/>
+  <text x="575" y="222" class="s" text-anchor="middle">one-way kick per frame</text>
+
+  <!-- workers -->
+  <rect x="40" y="240" width="600" height="92" rx="8" fill="#fbefff" stroke="#8250df"/>
+  <text x="340" y="264" class="t" text-anchor="middle">CPU1 · DSP worker</text>
+  <text x="340" y="288" class="b" text-anchor="middle">HARD → SOFT → BEST_EFFORT, earliest deadline first within a class</text>
+  <text x="340" y="308" class="b" text-anchor="middle">per-job timer at min(budget, cutoff) → declared overrun policy</text>
+  <text x="340" y="326" class="s" text-anchor="middle">producers before consumers · a chain stays on one core</text>
+
+  <rect x="680" y="240" width="280" height="92" rx="8" fill="#fbefff" stroke="#8250df"/>
+  <text x="820" y="264" class="t" text-anchor="middle">CPU2 · DSP worker</text>
+  <text x="820" y="288" class="b" text-anchor="middle">same dispatch + enforcement</text>
+  <text x="820" y="308" class="b" text-anchor="middle">cross-core edge = +1 block</text>
+  <text x="820" y="326" class="s" text-anchor="middle">no cross-core waits</text>
+
+  <!-- privilege boundary -->
+  <path d="M20 366 H980" stroke="#cf222e" stroke-width="1.5" stroke-dasharray="7 5"/>
+
+  <!-- EL0 region -->
+  <rect x="20" y="380" width="960" height="140" rx="10" fill="#ffffff" stroke="#8c959f" stroke-dasharray="4 4"/>
+
+  <path d="M150 332 V418" class="ln" marker-end="url(#arr)"/>
+  <path d="M385 332 V418" class="ln" marker-end="url(#arr)"/>
+  <path d="M600 332 V418" class="ln" marker-end="url(#arr)"/>
+  <path d="M855 332 V418" class="ln" marker-end="url(#arr)"/>
+
+  <text x="500" y="361" class="r halo" text-anchor="middle">EL1 / EL0 boundary · plugin code never becomes privileged</text>
+  <text x="36" y="404" class="t halo">EL0 · untrusted plugins, one address space each</text>
+  <text x="964" y="404" class="r halo" text-anchor="end">fault → only that process is killed</text>
+
+  <g>
+    <rect x="50" y="420" width="200" height="82" rx="8" fill="#ffffff" stroke="#1f2328"/>
+    <text x="150" y="444" class="t" text-anchor="middle">SYNTH.ELF</text>
+    <text x="150" y="466" class="b" text-anchor="middle">HARD · every block</text>
+    <text x="150" y="488" class="s" text-anchor="middle">own TTBR0 · W^X · no SVC</text>
+  </g>
+  <g>
+    <rect x="285" y="420" width="200" height="82" rx="8" fill="#ffffff" stroke="#1f2328"/>
+    <text x="385" y="444" class="t" text-anchor="middle">FILTER.ELF</text>
+    <text x="385" y="466" class="b" text-anchor="middle">HARD · consumes synth</text>
+    <text x="385" y="488" class="s" text-anchor="middle">own TTBR0 · W^X · no SVC</text>
+  </g>
+  <g>
+    <rect x="500" y="420" width="200" height="82" rx="8" fill="#ffffff" stroke="#1f2328"/>
+    <text x="600" y="444" class="t" text-anchor="middle">HOG.ELF</text>
+    <text x="600" y="466" class="b" text-anchor="middle">SOFT · policy=bypass</text>
+    <text x="600" y="488" class="r" text-anchor="middle">overrun → dry input to DAC</text>
+  </g>
+  <g>
+    <rect x="755" y="420" width="200" height="82" rx="8" fill="#ffffff" stroke="#1f2328"/>
+    <text x="855" y="444" class="t" text-anchor="middle">SOURCE.ELF</text>
+    <text x="855" y="466" class="b" text-anchor="middle">BEST_EFFORT · ½ rate</text>
+    <text x="855" y="488" class="s" text-anchor="middle">period = 2 blocks</text>
+  </g>
+
+  <!-- output path -->
+  <path d="M150 502 V548" class="ln" marker-end="url(#arr)"/>
+  <path d="M385 502 V548" class="ln" marker-end="url(#arr)"/>
+  <path d="M600 502 V548" class="ln" marker-end="url(#arr)"/>
+
+  <rect x="40" y="550" width="620" height="64" rx="8" fill="#f6f8fa" stroke="#57606a"/>
+  <text x="350" y="575" class="t" text-anchor="middle">host-mapped audio buffers · parameter + event queues</text>
+  <text x="350" y="597" class="b" text-anchor="middle">output stays private until the job is classified: an interrupted block never ships</text>
+
+  <path d="M660 582 H698" class="ln" marker-end="url(#arr)"/>
+  <rect x="700" y="550" width="260" height="64" rx="8" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="830" y="572" class="t" text-anchor="middle">DAC sink</text>
+  <text x="830" y="592" class="s" text-anchor="middle">QEMU: PCM in memory + hash</text>
+  <text x="830" y="607" class="s" text-anchor="middle">CM4: I2S to PCM5102 (pending)</text>
+</svg>
