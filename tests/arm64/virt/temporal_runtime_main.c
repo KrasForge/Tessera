@@ -48,7 +48,7 @@ static uint32_t control_done,control_ok,probe_ok,nested_count;
 static spsc_ring_t dac;
 static int16_t dac_storage[4096],dma[SAMPLES];
 static audio_core_t audio;
-static uint64_t underruns;
+static uint64_t underruns,tick_late_max,tick_late_frame;
 static uint32_t ring_used[32],ring_live;
 static void *ring_new(void *ctx)
 {
@@ -146,6 +146,8 @@ void scheduler_tick(struct trapframe *tf)
     (void)tf;if(audio.serviced>=target) return;
     uint64_t release=timer_deadline()-timer_interval();
     ++sequence;
+    uint64_t late=clock_now()-release;
+    if(late>tick_late_max) { tick_late_max=late; tick_late_frame=sequence; }
     aw_kick_at(&worker1,sequence,release);aw_kick_at(&worker3,sequence,release);
     uint64_t start=clock_now();
     if(audio_core_fill(&audio)<SAMPLES) ++underruns;
@@ -284,6 +286,10 @@ void test_main(void)
     const tc_task_state_t *c=tc_state(&runtime3.host.scheduler,(uint32_t)other);
     const tc_task_state_t *hard[3]={a,b,c};
     io_node_t *hard_io[3]={io_find(&io1,(uint32_t)first),io_find(&io1,(uint32_t)second),io_find(&io3,(uint32_t)other)};
+    if(!a || !b || !c || a->completed!=128 || b->completed!=128 || c->completed!=128 ||
+       a->deadline_misses || b->deadline_misses || c->deadline_misses)
+        uart_printf("cadence: latest CPU0 tick entry %uus after its release, at frame %u\r\n",
+            (unsigned)(tick_late_max*1000000u/frequency),(unsigned)tick_late_frame);
     for(unsigned i=0;i<3;++i) if(hard[i] && (hard[i]->completed!=128 || hard[i]->deadline_misses))
         uart_printf("hard job %u: first non-OK output at frame %u of 128; releases=%u runs=%u complete=%u deadline=%u budget=%u missed=%u shed=%u max=%uus\r\n",i,
             hard_io[i]?(unsigned)hard_io[i]->first_silent:0u,
