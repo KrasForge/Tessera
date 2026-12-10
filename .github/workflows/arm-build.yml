@@ -229,7 +229,9 @@ jobs:
 
   time-safety-tests:
     name: M12 time safety - accounting, enforcement and resilience
-    runs-on: ubuntu-22.04
+    # Instruction-counted (icount) timing fixtures need QEMU >= 7; ubuntu-22.04
+    # ships QEMU 6.2, which stalls them (see scripts/run_qemu_timing.py).
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -300,7 +302,9 @@ jobs:
 
   latency-tests:
     name: M4 latency - audio jitter stats host tests + QEMU virt reporting
-    runs-on: ubuntu-22.04
+    # Instruction-counted (icount) timing fixtures need QEMU >= 7; ubuntu-22.04
+    # ships QEMU 6.2, which stalls them (see scripts/run_qemu_timing.py).
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

@@ -55,6 +55,27 @@ def command(qemu: str, binary: Path, log: Path, fixture: str,
     return cmd
 
 
+# Oldest QEMU on which the instruction-counted fixtures are trusted. With
+# QEMU 6.2 (Ubuntu 22.04) the unchanged budget fixture observed ~100 ms
+# virtual-time stalls inside 250 us plugin blocks and the latency fixture never
+# reached its verdict, while the same binaries pass 20/20 under QEMU 8.2.2
+# (Ubuntu 24.04). Refuse the known-bad emulator instead of reporting its
+# artefacts as guest timing failures.
+MIN_DETERMINISTIC_QEMU = (7, 0)
+
+
+def qemu_version(banner: str) -> tuple[int, int] | None:
+    """Parse 'QEMU emulator version X.Y.Z ...' into (X, Y)."""
+    words = banner.split()
+    if "version" not in words:
+        return None
+    try:
+        major, minor = words[words.index("version") + 1].split(".")[:2]
+        return int(major), int(minor)
+    except (IndexError, ValueError):
+        return None
+
+
 def positive(value: str) -> int:
     n = int(value)
     if n <= 0:
@@ -82,6 +103,13 @@ def main(argv: list[str] | None = None) -> int:
     output = Path(tempfile.mkdtemp(prefix=f"{args.fixture}-{args.mode}-", dir=log_root))
     version = subprocess.run([qemu, "--version"], capture_output=True, text=True,
                              timeout=10, check=True).stdout.splitlines()[0]
+    parsed = qemu_version(version)
+    if args.mode == "deterministic" and (parsed is None or parsed < MIN_DETERMINISTIC_QEMU):
+        print(f"timing runner error: deterministic (icount) mode needs QEMU >= "
+              f"{MIN_DETERMINISTIC_QEMU[0]}.{MIN_DETERMINISTIC_QEMU[1]}; found "
+              f"'{version}'. Install a newer QEMU or use --mode wallclock.",
+              file=sys.stderr)
+        return 1
     report = {"fixture": args.fixture, "mode": args.mode, "qemu": version,
               "binary": str(binary), "binary_sha256": binary_hash,
               "shift": args.shift if args.mode == "deterministic" else None,
