@@ -282,6 +282,13 @@ void test_main(void)
     const tc_task_state_t *a=tc_state(&runtime1.host.scheduler,(uint32_t)first);
     const tc_task_state_t *b=tc_state(&runtime1.host.scheduler,(uint32_t)second);
     const tc_task_state_t *c=tc_state(&runtime3.host.scheduler,(uint32_t)other);
+    const tc_task_state_t *hard[3]={a,b,c};
+    for(unsigned i=0;i<3;++i) if(hard[i] && (hard[i]->completed!=128 || hard[i]->deadline_misses))
+        uart_printf("hard job %u: releases=%u runs=%u complete=%u deadline=%u budget=%u missed=%u shed=%u max=%uus\r\n",i,
+            (unsigned)hard[i]->releases,(unsigned)hard[i]->runs,(unsigned)hard[i]->completed,
+            (unsigned)hard[i]->deadline_misses,(unsigned)hard[i]->budget_overruns,
+            (unsigned)hard[i]->missed_releases,(unsigned)hard[i]->shed,
+            (unsigned)(hard[i]->service_max*1000000u/frequency));
     check(a && b && c && a->completed==128 && b->completed==128 && c->completed==128 &&
           !a->deadline_misses && !b->deadline_misses && !c->deadline_misses,"three hard jobs survive concurrent hostile callbacks");
     check(!underruns && !audio.wd.overruns && !worker1.overruns && !worker3.overruns,"zero audio misses across four cores");
