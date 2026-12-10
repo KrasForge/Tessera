@@ -26,7 +26,15 @@ static void *life_end[]={rt_life0_end,rt_life1_end,rt_life2_end,rt_life3_end,rt_
 static const char *life_name[]={"gain","hang-abi","hang-init","hang-param","hang-destroy"};
 #define FRAMES RING_BLOCK
 #define SAMPLES (FRAMES*2u)
-#define HZ 200u
+/* QEMU MTTCG acceptance profile: 50 Hz = 20 ms frames, as M11/M13 use.
+ * Budgets and deadlines below are fractions of the period, so the contract
+ * shape is unchanged. At 200 Hz (2.5 ms deadline, 833 us budget) hosted
+ * 4-CPU runners missed in 4 of 5 runs, either on the first frame (cold TCG
+ * translation: 1124 us service for an 833 us budget) or on CPU1 and CPU3 in
+ * the SAME frame (53/54) with service times under budget, i.e. an
+ * emulator-wide stall rather than a guest scheduling fault. This is
+ * software-scheduling evidence, not a Cortex-A72 latency/WCET claim. */
+#define HZ 50u
 static uint64_t frequency,period,sequence;
 static uint32_t target=128;
 static uint64_t clock_now(void) { uint64_t v; __asm__ volatile("isb; mrs %0,cntpct_el0":"=r"(v)::"memory"); return v; }
