@@ -109,6 +109,16 @@ An earlier development-stage 200 Hz temporal run also recorded a deadline
 failure in `lifecycle-regressions.log`. The final aggregate and all ten final
 repetitions passed. That earlier log is retained rather than erased.
 
+**Update 2026-12-10:** on hosted 4-CPU GitHub runners the four-core managed
+runtime fixture failed in 4 of 5 runs at 200 Hz. The misses were either on the
+first frame (cold TCG translation: 1124 us for an 833 us budget) or on CPU1
+and CPU3 in the same frame with in-budget service times and an on-time CPU0
+cadence tick, which points to an emulator-wide stall. The fixture now uses
+the same 20 ms (50 Hz) QEMU acceptance profile as M11/M13. Every budget and
+deadline is a fraction of the period, so the zero-miss assertions are
+unchanged. On failure the fixture now prints per-job counters, the frame of
+the first miss and the worst cadence-tick lateness.
+
 The deterministic budget runner was executed for ten consecutive runs with
 its existing explicit timing model and strict verdict checks. Unit tests of
 the runner also passed. This separates functional enforcement checks from

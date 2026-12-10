@@ -43,6 +43,15 @@ The portable temporal concurrency tests and separate MTTCG temporal fixtures
 remain in the combined gate. Instruction-counted timing tests do not replace
 those concurrent executions, and none of these tests certify physical I2S.
 
+## Emulator version
+
+The deterministic mode is only trusted on QEMU >= 7.0; `run_qemu_timing.py`
+refuses older emulators with an explicit error. Under QEMU 6.2 (Ubuntu 22.04)
+the unchanged budget fixture recorded ~95-100 ms virtual-time stalls inside
+250 us plugin blocks and the latency fixture never reached its verdict, while
+the same binaries passed 20/20 under QEMU 8.2.2 (Ubuntu 24.04). CI therefore
+runs every job that uses the deterministic fixtures on `ubuntu-24.04`.
+
 ## Fail-closed execution
 
 `scripts/run_qemu_timing.py` records the emulator version, command, binary hash,
