@@ -510,10 +510,19 @@ static void console_main(void *ctx) {
   uart_puts("control: CPU3; audio cadence: CPU0; DSP: CPU1/2\r\n");
   shell_prompt(&shell);
   while (!quit_requested) {
-    int c = uart_getc();
-    if (c >= 0)
+    /* Non-blocking: uart_getc() spins on the PL011 flag register. Under
+     * MTTCG every PL011 access takes QEMU's global lock, so that spin
+     * contended with CPU0's GIC/timer accesses and QEMU's timer thread for
+     * the whole session. WFE is a no-op there too, so re-poll at most every
+     * ~1 ms by watching the counter, which needs no lock. Characters wait
+     * in the UART/backend meanwhile; nothing is dropped. */
+    int c = uart_try_getc();
+    if (c >= 0) {
       shell_feed(&shell, (char)c);
-    else
+      continue;
+    }
+    uint64_t next_poll = clock_now() + hz / 1000;
+    while (clock_now() < next_poll)
       __asm__ volatile("wfe" ::: "memory");
   }
   require(!session_pause(&app), "console pause");
