@@ -61,7 +61,7 @@ static int ring_map(void *ctx,uint32_t pid,void *ring,int input)
 static void ring_unmap(void *ctx,uint32_t pid,void *ring,int input)
 { (void)ctx;(void)pid;(void)ring;(void)input; }
 typedef struct io_context io_context_t;
-typedef struct { io_context_t *owner; uint32_t used,pid,calls,silent,invalid; uint32_t *in,*out; } io_node_t;
+typedef struct { io_context_t *owner; uint32_t used,pid,calls,silent,invalid; uint64_t first_silent; uint32_t *in,*out; } io_node_t;
 struct io_context { plugin_mgr_t *manager; uint32_t sink,half_check; io_node_t nodes[16]; };
 static io_context_t io1,io3;
 static io_node_t *io_find(io_context_t *io,uint32_t pid)
@@ -86,7 +86,7 @@ static void publish(void *ctx,uint32_t pid,enum tc_output action)
 {
     io_node_t *n=ctx; io_context_t *io=n->owner;
     ++n->calls;
-    if(action!=TC_OUTPUT_OK) ++n->silent;
+    if(action!=TC_OUTPUT_OK && !n->silent++) n->first_silent=__atomic_load_n(&sequence,__ATOMIC_RELAXED);
     if(pid==io->half_check && action==TC_OUTPUT_OK) {
         for(unsigned j=0;j<SAMPLES;++j) {
             uint32_t expected=(n->in[j]&0x7fffffffu)?n->in[j]-(1u<<23):n->in[j];
@@ -283,8 +283,10 @@ void test_main(void)
     const tc_task_state_t *b=tc_state(&runtime1.host.scheduler,(uint32_t)second);
     const tc_task_state_t *c=tc_state(&runtime3.host.scheduler,(uint32_t)other);
     const tc_task_state_t *hard[3]={a,b,c};
+    io_node_t *hard_io[3]={io_find(&io1,(uint32_t)first),io_find(&io1,(uint32_t)second),io_find(&io3,(uint32_t)other)};
     for(unsigned i=0;i<3;++i) if(hard[i] && (hard[i]->completed!=128 || hard[i]->deadline_misses))
-        uart_printf("hard job %u: releases=%u runs=%u complete=%u deadline=%u budget=%u missed=%u shed=%u max=%uus\r\n",i,
+        uart_printf("hard job %u: first non-OK output at frame %u of 128; releases=%u runs=%u complete=%u deadline=%u budget=%u missed=%u shed=%u max=%uus\r\n",i,
+            hard_io[i]?(unsigned)hard_io[i]->first_silent:0u,
             (unsigned)hard[i]->releases,(unsigned)hard[i]->runs,(unsigned)hard[i]->completed,
             (unsigned)hard[i]->deadline_misses,(unsigned)hard[i]->budget_overruns,
             (unsigned)hard[i]->missed_releases,(unsigned)hard[i]->shed,
