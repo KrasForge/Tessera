@@ -103,6 +103,15 @@ void tessera_synth_init(tessera_synth_t *s, tessera_voice_t *voices,
         voices[i].pitch_semi = voices[i].target_semi = 69.0f;
         voices[i].glide_step = 0.0f;
         voices[i].note_hz    = 440.0f;
+        /* Start every oscillator at phase 0: callers may pass uninitialised
+         * (e.g. stack) voice storage, and tessera_osc_set/tessera_fm_op_set
+         * only set the increment. A garbage phase (NaN/huge) made voices
+         * render silence or noise depending on what was on the stack. */
+        voices[i].osc.phase = 0.0f;
+        for (int u = 0; u < TESSERA_UNI_MAX; u++)
+            voices[i].uosc[u].phase = voices[i].uosc[u].inc = 0.0f;
+        voices[i].fm_car.phase = voices[i].fm_car.inc = 0.0f;
+        voices[i].fm_mod.phase = voices[i].fm_mod.inc = 0.0f;
         tessera_osc_set(&voices[i].osc, sr, 440.0f);
         tessera_adsr_init(&voices[i].adsr, sr, s->a_ms, s->d_ms, s->sustain, s->r_ms);
         tessera_adsr_init(&voices[i].fadsr, sr, s->fa_ms, s->fd_ms, s->fsustain, s->fr_ms);
