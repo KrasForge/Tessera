@@ -9,13 +9,19 @@ static void window(unsigned count) {
   uint64_t before = callbacks, overruns = irq_overruns;
   window_end = before + count;
   timer_init(HZ);
-  __asm__ volatile("msr daifclr,#2" ::: "memory");
   uint64_t timeout = clock_now() + hz * 10;
+  /* CPU0 only services the cadence IRQ during a window, so it sleeps in WFI
+   * between callbacks, like the interactive `wait` command. A YIELD spin here
+   * kept a fourth host thread at 100% under MTTCG (QEMU treats YIELD/WFE as
+   * no-ops in parallel TCG); on a 4-CPU hosted runner that left no host CPU
+   * for QEMU's timer thread and the runner, and the resulting vCPU preemption
+   * showed up as worker deadline/budget misses. IRQs stay masked around the
+   * check: WFI still wakes for a pending IRQ, which is then taken in the
+   * brief unmasked window, so the final callback cannot be slept through. */
   while (__atomic_load_n(&callbacks, __ATOMIC_ACQUIRE) < window_end) {
     require(clock_now() < timeout, "callback window timeout");
-    __asm__ volatile("yield" ::: "memory");
+    __asm__ volatile("wfi\n\tmsr daifclr,#2\n\tisb\n\tmsr daifset,#2" ::: "memory");
   }
-  __asm__ volatile("msr daifset,#2" ::: "memory");
   require(callbacks - before == count && timer_ticks() == count,
           "every CPU0 callback serviced exactly once");
   require(irq_overruns == overruns, "zero CPU0 watchdog overruns");

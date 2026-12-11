@@ -32,6 +32,15 @@ class RunnerTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             runner.command(*common, "auto", 3)
 
+    def test_qemu_version_gate(self):
+        self.assertEqual(runner.qemu_version(
+            "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)"), (8, 2))
+        self.assertEqual(runner.qemu_version("QEMU emulator version 10.1.0"), (10, 1))
+        self.assertLess(runner.qemu_version(
+            "QEMU emulator version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.32)"),
+            runner.MIN_DETERMINISTIC_QEMU)
+        self.assertIsNone(runner.qemu_version("not qemu"))
+
     def test_positive_repetition_count(self):
         self.assertEqual(runner.positive("20"), 20)
         for value in ("0", "-1"):

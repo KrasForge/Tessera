@@ -2619,7 +2619,7 @@ VIRT_SDK_SRCS = $(ARCH_ARM_DIR)/pmm.c $(ARCH_ARM_DIR)/mmu.c \
 sdk-example:
 	$(MAKE) -C sdk/examples/sine_plugin CROSS_COMPILE=$(CROSS_COMPILE)
 
-test-arm-sdk-qemu: sdk-example
+test-arm-sdk-qemu: sdk-example | $(ARM_BUILD_DIR)
 	$(ARM_CC) $(ARM_ASFLAGS) -I$(ARCH_ARM_DIR) -c $(VIRT_DIR)/start_virt.S -o $(ARM_BUILD_DIR)/sk_start.o
 	$(ARM_CC) $(ARM_ASFLAGS) -c $(ARCH_ARM_DIR)/vectors.S          -o $(ARM_BUILD_DIR)/sk_vectors.o
 	$(ARM_CC) $(ARM_ASFLAGS) -c $(ARCH_ARM_DIR)/entry.S            -o $(ARM_BUILD_DIR)/sk_entry.o
