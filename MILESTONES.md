@@ -67,7 +67,7 @@ Plugin ELFs loaded from SD/FAT with stronger validation (#34), a sandbox audit
 plus the SVC gate - a plugin that issues a raw syscall from the audio path is
 killed (#35), and the resilience demo: hostile plugins caught and killed while
 audio keeps running, no leaks over 10 cycles (#36). See
-[`docs/demo.md`](docs/demo.md).
+[`docs/reliability.md`](docs/reliability.md).
 
 ### M9 - platform v1 (#37-#40)
 
@@ -119,8 +119,8 @@ worker skips, and zero audio-watchdog overruns. All four fault mechanisms
 (null access, wild kernel write, illegal SVC, CPU budget) are exercised.
 
 Run `make test-arm-m12 CROSS_COMPILE=aarch64-linux-gnu-` for the aggregate
-gate. See [`docs/demo.md`](docs/demo.md) for measured transcripts and
-[`docs/plugin-abi.md`](docs/plugin-abi.md#host-enforcement-m12-issue-78) for
+gate. See [`docs/reliability.md`](docs/reliability.md) for fault handling and
+[`docs/plugin-abi.md`](docs/plugin-abi.md#host-enforcement) for
 integration constraints. M10's physical I2S/latency measurements remain open.
 
 ### M13 - interactive control shell (#80-#82)
@@ -173,7 +173,7 @@ commands, and versioned persistent sessions share one execution engine.
 `make test-arm-m11` and `make test-arm-m13` are the dedicated gates;
 `make test-arm-m11-m13` remains the combined software gate.
 `make run-arm-workstation` starts the serial application. See
-[`docs/m11-m13-workstation.md`](docs/m11-m13-workstation.md) for commands,
+[`docs/shell.md`](docs/shell.md) for commands,
 verification scope, and the distinction from physical CM4/I2S acceptance.
 Hardware integration is not implied by the software delivery.
 
@@ -193,8 +193,7 @@ Scope:
   the virt test harness).
 - Fill in the CM4 table in [`docs/latency.md`](docs/latency.md), idle and under
   load on CPU1-3.
-- Record the M8 resilience demo on hardware
-  (`docs/demo/resilience-cm4.mp4`): the good plugin audible throughout while
+- Record the M8 resilience demo on hardware: the good plugin audible throughout while
   the crash and evil plugins are loaded and killed.
 - Intermediate, no board required: QEMU >= 9.0 provides a `raspi4b` machine;
   adding it to CI exercises the BCM2711 code paths before hardware does.
@@ -206,7 +205,7 @@ same board.
 For the broader landscape of boards Tessera could target beyond the CM4 - the
 emulatable-now options (Pi 3, Xilinx ZynqMP, SBSA), the product-grade audio
 SoCs (i.MX8M, Rockchip), and the HAL / device-tree work that makes new boards
-cheap - see [`docs/hardware-targets.md`](docs/hardware-targets.md).
+cheap - see `docs/hardware-targets.md` at commit `64dc361`.
 
 ---
 
@@ -242,13 +241,14 @@ DAC, with measured round-trip latency published in
 
 ## Roadmaps and ideas
 
-Two longer-form planning documents expand on the milestones above; neither is a
+Two longer-form planning documents, kept in the Git history (commit `64dc361`),
+expand on the milestones above; neither is a
 commitment, just a place to draw from:
 
-- [`docs/hardware-targets.md`](docs/hardware-targets.md) - the boards and SoCs
+- `docs/hardware-targets.md` - the boards and SoCs
   Tessera could target beyond the CM4, and the portability work (a board HAL,
   device-tree parsing) that makes new boards cheap.
-- [`docs/feature-ideas.md`](docs/feature-ideas.md) - capability ideas
+- `docs/feature-ideas.md` - capability ideas
   (never-go-silent reliability, DSP building blocks, timing, routing, control,
   the plugin ecosystem) grouped by theme, with the isolation-differentiating
   ones flagged.
@@ -262,6 +262,6 @@ return/current-process/budget state is per core, including nested-call FP
 preservation. A four-core QEMU gate runs two independent DSP hosts with a
 simultaneous trusted EL0 control client. See
 [`docs/temporal-contracts.md`](docs/temporal-contracts.md) for the supported
-frame-synchronous model and `docs/temporal-runtime-verification.md` for results.
+frame-synchronous model.
 Physical board acceptance remains M10; gapless topology replacement and
 cross-core partitioning of one graph are not implied by this integration.

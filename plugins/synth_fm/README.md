@@ -9,9 +9,8 @@ the ELF (`.tessera.presets`, #127): **Bell** and **Bass**.
 
 Rendered by the offline host from this plugin's own C, not recorded from QEMU or a
 board (see [Hear it](../../README.md#hear-it) for exactly how):
-[Bell preset](../../docs/media/demo-bell.mp3?raw=true) ·
-[Bass preset with an FM-index sweep](../../docs/media/demo-bass.mp3?raw=true) ·
-[into `effect_filter`](../../docs/media/demo-chain.mp3?raw=true).
+the Bell preset, the Bass preset with an FM-index sweep, and the synth into
+`effect_filter`.
 
 ## Control
 

@@ -63,7 +63,7 @@ a v1.1 host; a v1.1 plugin is refused by an older host (the host applies
   contract is untouched. A v1.0 plugin simply never reads the queue.
 - Unlocks synth voices, arpeggiators, and MIDI effects. Layout in
   [`sdk/tessera.h`](sdk/tessera.h); spec in
-  [`docs/plugin-abi.md`](docs/plugin-abi.md) §11.
+  [`docs/plugin-abi.md`](docs/plugin-abi.md) "ABI v1.1".
 
 ### v1.0.0 - frozen (issue #37)
 

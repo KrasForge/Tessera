@@ -740,7 +740,7 @@ jobs:
           sudo apt-get install -y -q \
             gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu qemu-system-arm
 
-      - name: Follow docs/getting-started.md steps 3-4 (build + verify the example)
+      - name: Follow docs/getting-started.md (build + verify the example)
         run: make test-getting-started CROSS_COMPILE=aarch64-linux-gnu-
 
       - name: Guide's QEMU step - load the built plugin under Tessera

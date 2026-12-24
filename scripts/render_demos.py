@@ -15,7 +15,7 @@ or mixing. The synth -> filter demo is two offline-host passes, exactly the
 Needs a host C compiler, ffmpeg with libmp3lame, and Python 3 with numpy and
 matplotlib.
 
-    python3 scripts/render_demos.py     # -> docs/media/demo-*.mp3 and *.png
+    python3 scripts/render_demos.py     # -> build/demos/demo-*.mp3 and *.png
 
 It also writes build/demos/demo-*.mp4: the dark spectrogram with a moving
 playhead over the same audio. GitHub only plays video inline when it is uploaded
@@ -269,7 +269,7 @@ def plot(audio: np.ndarray, title: str, subtitle: str, out: Path, theme: str,
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--out", type=Path, default=ROOT / "docs" / "media")
+    ap.add_argument("--out", type=Path, default=ROOT / "build" / "demos")
     ap.add_argument("--work", type=Path, default=ROOT / "build" / "demos")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
