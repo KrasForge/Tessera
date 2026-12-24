@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:1735ed9ee5c1cd9fb7223d5af2e2a82df3a8e9fbcabee79511a5f5072265bf2b",
+  "claims": [
+    {
+      "id": "claim_13b679e1036948d8b7ee9a0dfbac47e6",
+      "statement": "A plugin loaded from the shell starts as soft with a one-frame period and deadline, an eighth of a frame as budget, and termination after three strikes.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/session_shell.c#L136-L141",
+          "version": "repo-lines-v1:sha256:5ec0e5929bb33b50f0eab2f97c395c0d6059a440378a60719ee35d08153343a2:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjYxMWE2OWRhOWViZmU0ZmEwMTU5ZWUxMjYxNzBlYTAwNWQ0Y2M1YWNkNTlkMGM4ZDhjZWI2YjVjNmMwZmQxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWM4MzViMzllODgzYzJjZDRkZGRhMGE4OGI0ZDVkZTY2YjgyMmY4M2ZlNzI5MGYxMTc3Yjc3ZmY1YzJiMjc5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzVkYTE2ZWE1N2E4N2ZiZTQwM2U3MWJjYzk0ZmNmY2QzNWMxOTZjYTFkZDY4ZWMzZWNhOTQwNjczZDBlNTIzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTQ1NTcwOGNmMTdhMDAxNjJiMjkzZWRkNGJkMGMwYmI1MGEyM2IyN2FmMTlmZjU0Mzg1Y2I1NDBiNzdkNTNkOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c9786cd3d024e4eb96b49bf3e83a392",
+      "statement": "Contract options may each appear once, and options that are left out keep the plugin's present values.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/session_shell.c#L183-L183",
+          "version": "repo-lines-v1:sha256:2ecde47781ba221d42d11a0d6715b8abfbc91434fa875e4011752051c5b927f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmVjZGU0Nzc4MWJhMjIxZDQyZDExYTBkNjcxNWI4YWJmYmM5MTQzNGZhODc1ZTQwMTE3NTIwNTFjNWI5MjdmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmVjZGU0Nzc4MWJhMjIxZDQyZDExYTBkNjcxNWI4YWJmYmM5MTQzNGZhODc1ZTQwMTE3NTIwNTFjNWI5MjdmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmNlN2YwZjFmNmRhYTk3Mzk0ZTc5ZGU4MmUyODNiOTM1NmY4MmEyYTM5YmJjMjc4M2E1YWE3YzQ2ZmM4YzUwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTljNTVmOWRmMjRjMmVlNjk4YWUyMTU0ZDNiZDM2OGY2NDlmMGY3NTUzY2YyNzUyN2I0NWE3ZjFjMTgyMWEyOSJ9"
+        },
+        {
+          "resource": "repo://arch/arm64/session_shell.c#L216-L218",
+          "version": "repo-lines-v1:sha256:ea8da2890ac8cf67703eae3a39d3fa60d6a35a66852080d0f63cdc2ad8a0c8d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWI5OGM2NWIzYmE5MGM3MGIwMjZkMjcxMmU4NGU0OTA3ZmY3MDBhYmViOTdhZTUwMzk0YTRkMzk1NDUzMzA5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTkxY2Q0M2MxZjRiMGQxMzQ5NDQ3MmVjOWJkYWE4YTJiNDU4YzU4ZTZkZmQ4MjZhNDhhNzMxYzBmNjczMjE4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGUyMjE1YTNkYTA2NzgxNDAyYTRhY2JiNzllOTk4ODE0ZDk2YzRkODQzYTkxYmIwOGJlOTYyYzgxZGZlYzUyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODA3MjU1ZWEyYzRjNGUyMDE3ODI3MjE1NTQ0OGI4NGNiMjZlZDlhYzM1N2ZiMjVkMGM4Njc1MWMxMTNjZmU4MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_08598d07c69d4605982bf08df0a3be01",
+      "statement": "A session is written to a reserved temporary file and then renamed.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/audio_session.c#L712-L738",
+          "version": "repo-lines-v1:sha256:2f00ca6cf971b9757f84c8e78cf2f6f30c38e5d851e4cf19993af87e35c88d80:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMjFjMWYwMWQwMGQ4ZTdhYzE0NzczNTNmNWZjODVjYzhiYzk5NzYzMzY5ZjNjZmY4Mzk5YjhiNzVlODZkOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxNTZlOTAyZTk3Mzk5ODk5MGRhZmQ0MWQwZmVlYmVkOWMyOThhODA0Nzk0MmM2YWVjODI4NmJkN2Q3NDVlNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2NGJjZjM3ZDlmMGYzY2ZiZjEzMTA5ZTRhNTNkMjFjYjdkMjUxZmQ1YzFjZDdhY2JlYTg4M2M4NTQ2Y2I3MmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5638884895484b9295544c730654e712",
+      "statement": "Restoring checks the format, the clock, rate and frame size, and the schedule before it loads plugins, and discards the candidate on failure.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/audio_session.c#L739-L791",
+          "version": "repo-lines-v1:sha256:0f44060264fe3cc569a6c3550d1ca5ee0cf1178f15a62f8396cc08262add2897:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNjk1ZTYzYjU1OWRlYjQ0MTM3ZWY1NWNlOWM3NTA2MzBmNDBiNWU2YzQyN2Y4ZGJmOGIwNWVhZGIwZDgzMTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjMjAxMWM5MmFmN2RiMWEyNGFkYWFiYTAxNjZlMzJiYjBmMGQ0YjYyM2IxMTQ2MzQ4MDU4NWViZjRjYTQ5MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T00:19:46.718Z"
+  }
+}

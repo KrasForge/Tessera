@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9b69a79c9982bc3c8272e21daef7e1fb6ddf6259d8b92cf138c7fc50b156be5a",
+  "claims": [
+    {
+      "id": "claim_fe741d0b21d94edbaecba4712b827b36",
+      "statement": "A user fault records the exception registers and terminates the process.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/syscalls.c#L208-L210",
+          "version": "repo-lines-v1:sha256:983d38a6211b125b66c0f2e955886de8636e4b74e02bef798fbae57d32219de3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTYyMDE1NzkzM2ZjNzU1NGY1MTVkOTkyMWY4NTIwMThhNTJmNDFkZmFiZDc2NDg5YWU2MDM3ZjMzMGQzYzY5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRiZjJlMGY1MGMxYzg1NmNlOTRmNGU3NWNjMDYyNmI2ZTVjMTFmM2RhNjdiN2M2NDc0Mzk5NmFmZjU5MGZiZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWEwZTE2ZDUxNmI3ZTQ2OWVlZTdlMzExMjlhOTdhNzVlOTlkZmE0ZjRiYTE2N2ZkMTc4YTE0NGE3ZTcwYjcwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjIwYWIzMTJmNmM2OTE0OWY5ZjVjZTExYTJmYjM0NzM5MGVlZGI0MzlhODFlZTE2ZWJiMmFhOWZhMTNkYjkwMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ba4669fbd774483b2f46a05cf7bf984",
+      "statement": "The memory quota is unlimited when it is zero, and is checked against the declared pages before the plugin is loaded.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/plugin_mgr.c#L113-L122",
+          "version": "repo-lines-v1:sha256:11dde0d0967f90c9ad23f3482e12a6551a22375a7baa30daaf6681589875f3b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzZmMyNzAzYmNlMzhlNjUzYWY4MmY4ZGU3OTBjOWMyMjlmM2E3NDA3MjM1NTAyMGI0ZDBkZTI0YzYwNzZhNzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmMzhjNDg2MjQ3MmU4MWI2YWQzOTU4Y2Y5YjBlYTkwZTUxZWYxNjRlMmQ3Y2M1NDVkOTZmZDQwMzc3MzRiZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyZDA2MTAzN2JhZmUzMTBlMmQ2ZThiZmQwODdlMzA2MjkwNmRkOTYwNDMxMmNiNzZkZmY1NmRlOWJmZDhjYTQifQ"
+        },
+        {
+          "resource": "repo://arch/arm64/plugin_mgr.h#L52-L52",
+          "version": "repo-lines-v1:sha256:459d502aa6a40cfd838c162816f8cd9c8d16420a12b512fd03eff9393f732153:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDU5ZDUwMmFhNmE0MGNmZDgzOGMxNjI4MTZmOGNkOWM4ZDE2NDIwYTEyYjUxMmZkMDNlZmY5MzkzZjczMjE1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDU5ZDUwMmFhNmE0MGNmZDgzOGMxNjI4MTZmOGNkOWM4ZDE2NDIwYTEyYjUxMmZkMDNlZmY5MzkzZjczMjE1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjVlZmJmZDg0YmMyNjAwMjRlMjk2MDU1ZDJjOTFiMjFhOGRiZTM4MjFlODZkYTM3ODkyZjc2NjM4YmZmMDgwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGZjOTcwYmU4ZDIxMjBjZWY5MWZjOTY2N2MzMzc1YzgyYmRmN2U1MzE5MmVhNTVjZmNhZGI2M2JjYmI0ZjMwOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c262a76b0814a30b488739c906253f8",
+      "statement": "Safe bypass forwards the input of a dead node, or silence without an input, and stays active.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/safe_bypass.c#L17-L30",
+          "version": "repo-lines-v1:sha256:6a1dd137d757c6bd4653f22c0958c1232d224672d0f78c1c1499db836623aa7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3Yjg4Y2UwNjVjMDExZDY0NWUwOGE0NDk3NjIyNDIyMTVmODIyNTgyOGU2YzIxMWM0ZjlkODQ2MDU0MWNiOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2YmM1ZDVmYWJkMGYwNmQwYWQyZGE4OGYyZTc0ZTA4ZjA3ZDJhMGQzZTc4OTYwYTZmNmQxMmFiNWZmZGFjN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4NzA2YWI3NWZiZTNhMDUyNTJiNjRiYTFiM2I4NDYzZTljYWE0MGQwMmY5MjM2OWNiM2MwMzE1YmM0ZTJhODgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0298f06658d34d6ab76303ea3235d276",
+      "statement": "Packages are authenticated with a symmetric HMAC-SHA256, and key ids can be revoked.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/package.h#L8-L13",
+          "version": "repo-lines-v1:sha256:331f16c85dd3a87129c9d4a2060463104521e93496b18360ea31c78edc7eb771:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjNjNWQ3YWEwMTEzOGJiMmI0N2JmN2EyZWQ1MmY3ZGRkOTBjZGRiODgxOTVkMDY3YjE3NGE1MTViYjdjODUyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDgxNWI1ZmFiOWY3ZmMzODU3NzZjMTFhOWIxOGFiNzc5MWJhMDhhZDZlZWU0ZDdkNWIxMjhlYTNjYjQ5NTUzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODU1Y2IxOGUzNjg4YTJiMDJjZGE5YzE5OGY2MThkYTU4NzBhOTczMTIwOTkxYTNlOGFhOThjZWIzNDdjYzU4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODRhNzlhMDQ5NzVlODkwMmY0MWEwOTk0ZDAxN2RlMjQ5ODU4M2Q4OWM0NDc3NjM1MjJkNTE1NjNiOWU0ODVhYyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T00:19:46.718Z"
+  }
+}

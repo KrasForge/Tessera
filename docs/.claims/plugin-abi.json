@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4969f3c62d9b6aa55e56637808e801359eff7641738fcf47c57ba9e79d093871",
+  "claims": [
+    {
+      "id": "claim_51f09110f6f64010a1b499b2a8f21d56",
+      "statement": "The host accepts a plugin with the same major version and a minor version that is not newer than its own.",
+      "evidence": [
+        {
+          "resource": "repo://include/plugin_abi.h#L68-L74",
+          "version": "repo-lines-v1:sha256:1f15f0e8c51e82881b5b8fcadac1252d4b7821a7de0cadd3cb1d5d129a4f3a1e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NiOGUzOTk4NzY3OTg3MDFjZmNkZWI0NWNlZDkyNjAzNjViYzdlODJmYjVhZTljNDFlOGU3ODExYTMwY2RkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTgzOTg3Yjg3NmM1OWY1NDJhNjE4M2RlMmQxOTJiODgyMjY4MjJkMTk3YWVlMzQxNzEzYmY5NGU1YmRhNjQ5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODRiNjY2OGUyM2Q1ZWVlMjUzZTc0MTFiZTBiYmQwYTVhNzk1ZGZlYzJjOTQ4YjNhMDg3ZGI0OGQ3YTYwMTBkMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c9e1acb48bc4921b34914a18e103212",
+      "statement": "A gated plugin is terminated for any system call other than SYS_EXIT issued from the trampoline page.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/syscalls.c#L92-L110",
+          "version": "repo-lines-v1:sha256:54afc67dc7ae4b841e55a46586df0d977958d9a48fc6f09e2b5006f7b1b13a4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzODIyMDE1NjBlMjI5MTkxNWY5MGE0ZDQyNzgzNjVlZmY3NzlkYjJkZGVlMWQzNjI1YjE1YzBiZjk5YjY4YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5NjRiYjU0Zjc1ZTk1M2U0YmZlYTI2YzFhZGUxYmFkM2JiNTI1OTljYTBkYzVmNjA2YTRkNzIyODlhYTkxNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3MTQ4ODRiYWJmZDJhMDNhYzY0NTg5MmVhOGJjNDM1M2RiY2Y3YWM4ZWJiMWNiYTg4NTA0ZTk1OTYyNTFlYjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2adad123dc804ea79b9949ef8a7e8492",
+      "statement": "The loader checks the ELF, imports and the declared page count before mapping the plugin, then sets the system call gate and calls the version function.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/plugin_mgr.c#L99-L146",
+          "version": "repo-lines-v1:sha256:c566796caf718ced1906a71bbb08f0b97fe823f0d7514ed75d5895734fe67d2e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNjgwNTI2NTYzMDFiODFiNDJjMTcyNmMyOTM1OTJhYzg0ZjgwNDhmMTMyYjFhYTFkYzIyOGNiNDhmZGFhMzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5MTMyMmY2OWRlOTA5YjRkNjVmZjM2ZGQ3NDI1NzI0NDAzZThkZGI1NmM0YTVlNDJlMGMyYjI5NGVmNmZlZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxZDY5ZmM5NmFjODY3YTk4Mzc0ZTZjYjczZGNiNjk5ZTViMTdjYjM1OTlkOTljZTM3NmY5MzRkNTY2NTNiMTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_feca5797e34e455dbf136a4dc4093574",
+      "statement": "Note events stay 8 bytes, and version 1.3 uses the former padding for the sample offset.",
+      "evidence": [
+        {
+          "resource": "repo://sdk/tessera.h#L152-L165",
+          "version": "repo-lines-v1:sha256:af003edec52747911a10a2b927c671c34ae7d88fd6a1660ce291869af69683b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNzAxNzAyMjRlM2ViNjFjNDA3OTE0ZDA3ZjVmZWY2ZDAxNGUyNmZjYTE5NjdjNzBhM2VjZjhiNjQzZDY1NTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMzQ5YmJkMWEyMTEwNGYwNTFlMzRiMmM4YTllNzBjYzdmYmI1MGJjMTlhNjc3ODFmMmExNDBjMzg2ZDk0MzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzMWEzODFhNjY2YzE3NjI2OGFiOWU5NzU3OGM4OTUzZDdlZmY5YjI4M2UxNGI4Y2QxMjc3NmVlMzNjYjU0MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxNTEzODg3MzdlMWJjNWEyYzEzN2E5NTg0MjJlZTc1N2MyOTU3ZmEzNDU0OWI2OTY2ZDUwNDExZTI5NWVhNmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_568d953235f84e09a5702aa089035dc6",
+      "statement": "The bundled SDK header must be identical to the canonical ABI header.",
+      "evidence": [
+        {
+          "resource": "repo://Makefile#L1211-L1212",
+          "version": "repo-lines-v1:sha256:da90bebfd0d44bf10c4224df71bee43929edc06b71de7ddf4b662f63a9ba99e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NkMGI3MzM1MGNiMzQwMzM3ZWFhZGU5YThhNmJjN2Q4N2FkMjg2OGM3YzEzNTZmYTNjM2E1Yzk2NjEyNzY1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZhZjcxMmQxMTU5ZWEyMDgyNWZjMzNiM2EzM2FkZTdhYjE1YTUxM2ZjYzcyYzJhYzljMmMwZDE0MmIwYWRmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTliMGFhMGVjNzQ1OTJhZTRmNWZlZTg4NzU3NzEwOWI5NWI2MjZjNzA0ZTE5M2FmNzFhNTRkYmFlZTg1MDc1MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDg1ZjA4MjczOGMxOTA2NGViMTI0MjJiZThkMjA1YjJhZmFlZGM0MDNkMDVlZmY1MWVmN2MwYzRiMjMwYjYxYSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T00:19:46.718Z"
+  }
+}

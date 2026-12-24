@@ -11,7 +11,7 @@ static state, with no allocation, no locks, and no syscalls.
 
 ## Listen
 
-[`synth_fm` into this filter](../../README.md#hear-it): an FM pad
+[`synth_fm` into this filter](https://raw.githubusercontent.com/KrasForge/Tessera/64dc361/docs/media/demo-chain.mp3): an FM pad
 with the cutoff swept 180 Hz → 6 kHz → 180 Hz at Q 2.5. It was rendered by the
 offline host from both plugins' own C, not recorded from QEMU or a board (see
 [Hear it](../../README.md#hear-it)).

@@ -14,7 +14,7 @@
 ## See It
 
 The integrated 4-core image under QEMU `virt`, driven over its serial console. This
-excerpt comes from one unedited session:
+excerpt comes from one unedited session ([full log](https://github.com/KrasForge/Tessera/blob/64dc361/docs/media/workstation-session.log)):
 
 ```text
 tessera> contract 1 hard 4ms deadline=15ms policy=mute
@@ -47,11 +47,12 @@ SOFT is refused, because a SOFT producer can't feed a HARD consumer. `HOG.ELF` s
 forever after three blocks, so the timer preempts it on every block (`budget=296`) and
 its dry input reaches the DAC, while synth and filter complete 300 of 300 blocks.*
 
-A second session shows fault containment: `CRASH.ELF` writes through NULL on its fourth block and
-is killed (`esr=0x92000046`, `far=0`). Synth and filter reach 602 of 602 blocks, with `missing=0`
-at the DAC.
+| Temporal contracts | Fault containment |
+| :---: | :---: |
+| [![Serial session: a 16 ms filter contract is refused with required and available ticks, a soft-before-hard contract is refused, then synth and filter complete 300 of 300 blocks while the overrunning effect is bypassed 296 times.](https://raw.githubusercontent.com/KrasForge/Tessera/64dc361/docs/media/temporal-contracts.png)](https://raw.githubusercontent.com/KrasForge/Tessera/64dc361/docs/media/temporal-contracts.png) | [![The same session: a plugin that writes through a NULL pointer is killed with its fault record while the other plugins keep running.](https://raw.githubusercontent.com/KrasForge/Tessera/64dc361/docs/media/fault-containment.png)](https://raw.githubusercontent.com/KrasForge/Tessera/64dc361/docs/media/fault-containment.png) |
+| Admission, criticality flow and `policy=bypass`, as above. | `CRASH.ELF` writes through NULL on its fourth block and is killed (`esr=0x92000046`, `far=0`). Synth and filter reach 602 of 602 blocks, with `missing=0` at the DAC. |
 
-Reproduce it by typing the same commands into:
+Reproduce it by typing the [same commands](https://github.com/KrasForge/Tessera/blob/64dc361/docs/media/workstation-session.log) into:
 
 ```sh
 make run-arm-workstation CROSS_COMPILE=aarch64-linux-gnu- \
@@ -72,6 +73,7 @@ no EQ, compression or reverb.
 
 **Bell.** [`synth_fm`](plugins/synth_fm)'s factory Bell preset (2-operator FM, ratio
 3.5, index 5), playing an arpeggio on the SDK's 8-voice engine.
+[MP3](https://raw.githubusercontent.com/KrasForge/Tessera/64dc361/docs/media/demo-bell.mp3)
 
 https://github.com/user-attachments/assets/9f67efe6-2a36-4450-8c1e-e174edcf0ec7
 
@@ -80,11 +82,13 @@ https://github.com/user-attachments/assets/9f67efe6-2a36-4450-8c1e-e174edcf0ec7
 
 **Bass.** The factory Bass preset (ratio 1), with the FM index automated
 0.5 → 6 → 0.5 through `plugin_set_param`.
+[MP3](https://raw.githubusercontent.com/KrasForge/Tessera/64dc361/docs/media/demo-bass.mp3)
 
 https://github.com/user-attachments/assets/808c9d8f-ba5a-4a8e-b516-f6bee7280504
 
 **Synth → filter.** An FM pad into [`effect_filter`](plugins/effect_filter)'s resonant
 SVF low-pass, with the cutoff swept 180 Hz → 6 kHz → 180 Hz.
+[MP3](https://raw.githubusercontent.com/KrasForge/Tessera/64dc361/docs/media/demo-chain.mp3)
 
 https://github.com/user-attachments/assets/73a4a4d1-e42f-43f9-9b64-6dab528d7881
 
@@ -204,6 +208,8 @@ See [`docs/build-arm.md`](docs/build-arm.md) for the CM4 boot layout and
 ---
 
 ## Architecture
+
+![Tessera runtime structure: CPU3 admits contracts and hands an admitted plan through a single-writer mailbox to CPU0, which kicks DSP workers on CPU1 and CPU2. The workers run EL0 plugin jobs, each in its own address space, under per-job budget timers, and the output reaches the DAC sink through host-mapped buffers.](https://raw.githubusercontent.com/KrasForge/Tessera/64dc361/docs/media/architecture.svg)
 
 * **Admission (CPU3, control plane):** before a graph runs, the kernel replays the
   worst simultaneous-release frame in exactly the order the workers will execute it,

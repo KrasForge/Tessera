@@ -9,8 +9,9 @@ the ELF (`.tessera.presets`, #127): **Bell** and **Bass**.
 
 Rendered by the offline host from this plugin's own C, not recorded from QEMU or a
 board (see [Hear it](../../README.md#hear-it) for exactly how):
-the Bell preset, the Bass preset with an FM-index sweep, and the synth into
-`effect_filter`.
+[Bell preset](https://raw.githubusercontent.com/KrasForge/Tessera/64dc361/docs/media/demo-bell.mp3) ·
+[Bass preset with an FM-index sweep](https://raw.githubusercontent.com/KrasForge/Tessera/64dc361/docs/media/demo-bass.mp3) ·
+[into `effect_filter`](https://raw.githubusercontent.com/KrasForge/Tessera/64dc361/docs/media/demo-chain.mp3).
 
 ## Control
 

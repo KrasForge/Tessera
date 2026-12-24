@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:5559615f28425259d6e798c1d510574b10d1da2fbd31c176b18a211fe2ea882d",
+  "claims": [
+    {
+      "id": "claim_5b1f2626ecfb45d4a8529253360f5cbd",
+      "statement": "The transport uses 96 ticks per quarter note, and MIDI clock is 24 pulses per quarter note.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/transport.h#L22-L22",
+          "version": "repo-lines-v1:sha256:8107da136c600f8980e11fb5db34bd4ea409a3cce276e3890611987b6a2bab27:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODEwN2RhMTM2YzYwMGY4OTgwZTExZmI1ZGIzNGJkNGVhNDA5YTNjY2UyNzZlMzg5MDYxMTk4N2I2YTJiYWIyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODEwN2RhMTM2YzYwMGY4OTgwZTExZmI1ZGIzNGJkNGVhNDA5YTNjY2UyNzZlMzg5MDYxMTk4N2I2YTJiYWIyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTExMmYwZmQwYmIxNDczZTc4YWYyMTIzNjQ1MzJiNzUwZWY5MDE0NzRiNThmMzFkZWU2ZTc0ZDBlNGUwNDUwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWVkODAxOWQ0OWM5NzU1NzI0YTNkZDFiYzBmOTIzZTg1MjQ0ZDNhNTc1NjI1OWY3MDY0YThiYmYzN2MyMmM0MyJ9"
+        },
+        {
+          "resource": "repo://tests/arm64/transport_test.c#L7-L7",
+          "version": "repo-lines-v1:sha256:ac168c7de8ad1508527fc21619a431565917d76fb36fbad8c29ff421f15a7295:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWMxNjhjN2RlOGFkMTUwODUyN2ZjMjE2MTlhNDMxNTY1OTE3ZDc2ZmIzNmZiYWQ4YzI5ZmY0MjFmMTVhNzI5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWMxNjhjN2RlOGFkMTUwODUyN2ZjMjE2MTlhNDMxNTY1OTE3ZDc2ZmIzNmZiYWQ4YzI5ZmY0MjFmMTVhNzI5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDMzOTljZWY2ZDEwMzAyZjI4ODE2NGYwZTkxNjliNTQ2MmVmOTA3OTE5OWFmYWY2NmE1MGE5NjRiNDE1NjUxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDJmNDJiZmZmYjM3NmE4NGYxNWVmMGQ2YzgxOTViYzYwMTRlZWYyZDRhYzEyZTI1OGQ2MGYxMTA0Yjc0OWFjMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0577458d1f7643d09a5c3de430607993",
+      "statement": "The scheduler gives each task a floating-point control value with flush-to-zero enabled.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/sched.c#L57-L57",
+          "version": "repo-lines-v1:sha256:9ac01119075d923189ddcf5a4c19999884da3762808866bf3e88634c78cd6e67:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWFjMDExMTkwNzVkOTIzMTg5ZGRjZjVhNGMxOTk5OTg4NGRhMzc2MjgwODg2NmJmM2U4ODYzNGM3OGNkNmU2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWFjMDExMTkwNzVkOTIzMTg5ZGRjZjVhNGMxOTk5OTg4NGRhMzc2MjgwODg2NmJmM2U4ODYzNGM3OGNkNmU2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWUwZWMxNGNjMTI2Yzg3ZDc2OTg5YjI3YjNhMjBjMTdlNDZhNGViMmQ4YjEwNzYyODQwOTYwMGY1ZDhkNDI3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDE4OTMyNDM3OWE3M2U1ZDYwNTQ4YjYyZjNjOWM3OWIyMzYyZmViYjA0OThjMDk4NGMzZTg5ODI1OWI1OTNhMSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T00:19:46.718Z"
+  }
+}

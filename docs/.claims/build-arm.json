@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:558c2675b926beffd02e492ed92dfe7a489b82e5234acf234cae927a1c1a90bb",
+  "claims": [
+    {
+      "id": "claim_c5f18265b6aa4ca7a143431b6ba5a703",
+      "statement": "The Pi image prints its boot banner, installs exception vectors, enables the MMU and runs self-tests.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/main.c#L59-L95",
+          "version": "repo-lines-v1:sha256:9775a48fe025467c8aa388dcb609d97e93a5994502b3217409c951c332a58cb8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyYTNlYWYzZTUxNmYxMTlmN2I5MmExNWNhMGQzNjhhMzliMWRjZjMxZjU2NmNiMzJlYTFkOGMzMGQ0MWM3NjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhYjM4YjM2YjY5ODNmMzNiYzZmNjFkMDRhNTUwYTNmMmJmMGFkODdkYTcxZWNhYmM3N2JhMDI2NzBmZDM4NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4M2JiY2UxNzc1NzA5YzBiMTBmODkyZDA3MjNmMWY1NTBjYWY2ODBmYzgxNmE2NDNiMjhmOTljMTEzNzllNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjNDI0ZWVlMDYzMjc1NzYyZTQ0ZDFlMDE2ZDU2NmNmZGI5ZjEwYzhhYWE5MDM1YzY3NDYxZDNjNDUyZWVhYjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a742403240e414094f8a7122ecb5164",
+      "statement": "Kernel C code is compiled with general registers only.",
+      "evidence": [
+        {
+          "resource": "repo://Makefile#L64-L67",
+          "version": "repo-lines-v1:sha256:0023c5f68c76b8b0e8124c5d2948baf5555996c8775e30c4bea801294726e029:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I1ZWM5NGUwOGNiNTliZjBmMGVlM2U3N2Q4YmVhOTQ0ZmUyYzUxNTZjY2M5ZWZlZWU4OWQ1NTkwZTY2YjliYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQyOWY4M2M2ZmUyZjY0NDQ1MTFmZGM2MWJiMjkzMDkxNjlkMjEzNjIwNzdmZjQyZDczYzZlZWJhNmYyYWFkOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2JkZjAyNTdhOTQ0ZGE4YTc4MzJhMjNkMmE1YjNjNWIzOTgyYTUyYmUzOGZkNDFkNTI3ODBlZTg1ZDZmOWVjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTBmOTI5MjhiZDQ1MzFkNmNjYmUxN2I0YzM1M2RlOGQzMDhmNDNiZTgzMzc1MDQ0NzFiMmE0MWNmZDgwZDNjOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1acd98ce45184b75ace17440b74e1e86",
+      "statement": "The timing runner refuses deterministic mode on QEMU older than 7.0 and never retries a failed run.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run_qemu_timing.py#L107-L112",
+          "version": "repo-lines-v1:sha256:5a552cd2f3adf45dc2c44cd02ad356332a933b528734aab15f7e35eee4e5dfaa:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ2NDEzMmNiMDczOTI5ZDJmMzM0ZmZiODA5OGJjZmNmMjQ1NTZhNTNiNzc5ZGJhY2I3MzI2YTE4ZDJiZmY5MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjMwODY2ZTFiY2M1YWI3NmUzZWY1OTAxMmQwYWQzOWE2ODdhYmUwMDIzYjQzOGFjYjExMzBhMTg4MjVlODE5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGE5ZjFhMDhkOTllODJjZGI5ZDZiNTgzYThiYWFiNTUyYTk2NGI2MDU3N2M3YjcyNDQ5NTIwNzc0MDlmZmE4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjYxMjVhNjY1ZjNhMGFiMWRlYjYyMGM2YTlmZTZjYTc1MGVlN2M5NDE0MjJjMmY1ODZiMDczNjIwN2NiZjE0NyJ9"
+        },
+        {
+          "resource": "repo://scripts/run_qemu_timing.py#L2-L2",
+          "version": "repo-lines-v1:sha256:6ef883c9af8af2b6759bf7fc84240a6567f4033817a98c1d167454d65f6b18d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmVmODgzYzlhZjhhZjJiNjc1OWJmN2ZjODQyNDBhNjU2N2Y0MDMzODE3YTk4YzFkMTY3NDU0ZDY1ZjZiMThkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmVmODgzYzlhZjhhZjJiNjc1OWJmN2ZjODQyNDBhNjU2N2Y0MDMzODE3YTk4YzFkMTY3NDU0ZDY1ZjZiMThkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDY4MmNiZGI0YzhiMDc1MThiZjQ4NmM1ODk5MGZjMzkxNzgzYWEyMGE5MTZiZmIyN2FkMjExZWIxZDVjMzY0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmYzZGM3YTRlOTlmNzZhNDMzNTVkNzg5NTcyN2Y1MTE1OGQ3NzAzNDE5YzIxMzkwNzc2NzllYWU1MDZiMmE4ZSJ9"
+        },
+        {
+          "resource": "repo://scripts/run_qemu_timing.py#L64-L64",
+          "version": "repo-lines-v1:sha256:f1e4e4045735631ed7f73d18a823d57d9a398ee4b4710fd4dbdf9d345507b133:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFlNGU0MDQ1NzM1NjMxZWQ3ZjczZDE4YTgyM2Q1N2Q5YTM5OGVlNGI0NzEwZmQ0ZGJkZjlkMzQ1NTA3YjEzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFlNGU0MDQ1NzM1NjMxZWQ3ZjczZDE4YTgyM2Q1N2Q5YTM5OGVlNGI0NzEwZmQ0ZGJkZjlkMzQ1NTA3YjEzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTkyZTA5NGMzYjM1NDAyODIxNGY3OWI4OTQ4YzI0MzYyNWJhNzlkZmQ3OWU4NTdmMzc4ZWQzZjIxNjYyZDIzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGM3YmFmMmFlNzE5ZWRhOTEzNTVmMmUzZDNhYmQwMjRjMmZjZWRiYjliMTI5OTFjYzVjNTNiOWYzZTZiYzY3NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b71225b92b740dfab26fe4c5438a570",
+      "statement": "CI skips the raspi4b boot test when the runner's QEMU does not provide that machine.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/arm-build.yml#L45-L51",
+          "version": "repo-lines-v1:sha256:84a61a392320dd9642c5f336ff01be17a579e0a7300acf53cf9767f93e344773:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjI5NDAzNDBlZGU4MGZmNmRiNzk0NjMxMzdjM2NjYjAzOGU2NTA3MjU4MzQ0ZTY2ZjkxOTljNTdmOWZhOGJlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY1NTk3OWNlNzMwMjAzM2U2YjJmZDdkODhmNTM3YTNiOGUwOTFlYTMwNWM4MTFmZmExMjc0YmY1NzY0ZWE1ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjM3M2RmMTEzMjlkZTM1MzM3MTE0NWVhY2RjZjZkMTZkNzNjNTE0ZjU5YjNhY2EzZmM1MmE1NjMyYzNlNmFkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjQ1Y2IyMzcwMGI3YjYyNTE1Yzk3NGQxZjZkYWIzMzczOGY1NGQ3ZjA2MTM2N2FmMGM3Mzg1MWIzNDQyYjA2YiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T00:19:46.718Z"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/docs/build-arm.md": {
+      "pageVersion": "sha256:558c2675b926beffd02e492ed92dfe7a489b82e5234acf234cae927a1c1a90bb",
+      "completedBy": "claude-code",
+      "completedRunId": "efe7db19-321b-484e-953a-eb4759e5051f",
+      "gitHead": "96f68e7043f7e46ef3be4ebde563084dc0d421b6",
+      "sourceFingerprint": "sha256:0eb0ef3b139169f4dcee11b7415e34463874dc2532f1d7f0afac285593077132"
+    },
+    "/docs/building-blocks.md": {
+      "pageVersion": "sha256:5559615f28425259d6e798c1d510574b10d1da2fbd31c176b18a211fe2ea882d",
+      "completedBy": "claude-code",
+      "completedRunId": "efe7db19-321b-484e-953a-eb4759e5051f",
+      "gitHead": "96f68e7043f7e46ef3be4ebde563084dc0d421b6",
+      "sourceFingerprint": "sha256:0eb0ef3b139169f4dcee11b7415e34463874dc2532f1d7f0afac285593077132"
+    },
+    "/docs/getting-started.md": {
+      "pageVersion": "sha256:21ec4c2fcb4bc2bbd96f9a94f5f643973d15430b223c79ac9eb8f7a0a4d281f5",
+      "completedBy": "claude-code",
+      "completedRunId": "efe7db19-321b-484e-953a-eb4759e5051f",
+      "gitHead": "96f68e7043f7e46ef3be4ebde563084dc0d421b6",
+      "sourceFingerprint": "sha256:0eb0ef3b139169f4dcee11b7415e34463874dc2532f1d7f0afac285593077132"
+    },
+    "/docs/graph-scheduling.md": {
+      "pageVersion": "sha256:5eaabcd2674a969471e33717d0b64e2b5193e2008661b4c3020f46284619a2eb",
+      "completedBy": "claude-code",
+      "completedRunId": "efe7db19-321b-484e-953a-eb4759e5051f",
+      "gitHead": "96f68e7043f7e46ef3be4ebde563084dc0d421b6",
+      "sourceFingerprint": "sha256:0eb0ef3b139169f4dcee11b7415e34463874dc2532f1d7f0afac285593077132"
+    },
+    "/docs/hardware.md": {
+      "pageVersion": "sha256:93d6c4d4e037995dfcb776ade70e0638aae881e2327b37f6881262d3d26be5e1",
+      "completedBy": "claude-code",
+      "completedRunId": "efe7db19-321b-484e-953a-eb4759e5051f",
+      "gitHead": "96f68e7043f7e46ef3be4ebde563084dc0d421b6",
+      "sourceFingerprint": "sha256:0eb0ef3b139169f4dcee11b7415e34463874dc2532f1d7f0afac285593077132"
+    },
+    "/docs/latency.md": {
+      "pageVersion": "sha256:bcead4cbd50be876c67b003bcca289f51bc055874cc74c190949f646d0a25e9d",
+      "completedBy": "claude-code",
+      "completedRunId": "efe7db19-321b-484e-953a-eb4759e5051f",
+      "gitHead": "96f68e7043f7e46ef3be4ebde563084dc0d421b6",
+      "sourceFingerprint": "sha256:0eb0ef3b139169f4dcee11b7415e34463874dc2532f1d7f0afac285593077132"
+    },
+    "/docs/plugin-abi.md": {
+      "pageVersion": "sha256:4969f3c62d9b6aa55e56637808e801359eff7641738fcf47c57ba9e79d093871",
+      "completedBy": "claude-code",
+      "completedRunId": "efe7db19-321b-484e-953a-eb4759e5051f",
+      "gitHead": "96f68e7043f7e46ef3be4ebde563084dc0d421b6",
+      "sourceFingerprint": "sha256:0eb0ef3b139169f4dcee11b7415e34463874dc2532f1d7f0afac285593077132"
+    },
+    "/docs/quickstart.md": {
+      "pageVersion": "sha256:75cba96dfc091c4abefa945dad1a53cde03885c5712bb5bc3a3fa2376f4d7d8e",
+      "completedBy": "claude-code",
+      "completedRunId": "efe7db19-321b-484e-953a-eb4759e5051f",
+      "gitHead": "96f68e7043f7e46ef3be4ebde563084dc0d421b6",
+      "sourceFingerprint": "sha256:0eb0ef3b139169f4dcee11b7415e34463874dc2532f1d7f0afac285593077132"
+    },
+    "/docs/reliability.md": {
+      "pageVersion": "sha256:9b69a79c9982bc3c8272e21daef7e1fb6ddf6259d8b92cf138c7fc50b156be5a",
+      "completedBy": "claude-code",
+      "completedRunId": "efe7db19-321b-484e-953a-eb4759e5051f",
+      "gitHead": "96f68e7043f7e46ef3be4ebde563084dc0d421b6",
+      "sourceFingerprint": "sha256:0eb0ef3b139169f4dcee11b7415e34463874dc2532f1d7f0afac285593077132"
+    },
+    "/docs/shell.md": {
+      "pageVersion": "sha256:1735ed9ee5c1cd9fb7223d5af2e2a82df3a8e9fbcabee79511a5f5072265bf2b",
+      "completedBy": "claude-code",
+      "completedRunId": "efe7db19-321b-484e-953a-eb4759e5051f",
+      "gitHead": "96f68e7043f7e46ef3be4ebde563084dc0d421b6",
+      "sourceFingerprint": "sha256:0eb0ef3b139169f4dcee11b7415e34463874dc2532f1d7f0afac285593077132"
+    },
+    "/docs/temporal-contracts.md": {
+      "pageVersion": "sha256:022a56705fe8422b82c08ac133a20ff168386e1f580f924855615d1ebb35b84a",
+      "completedBy": "claude-code",
+      "completedRunId": "efe7db19-321b-484e-953a-eb4759e5051f",
+      "gitHead": "96f68e7043f7e46ef3be4ebde563084dc0d421b6",
+      "sourceFingerprint": "sha256:0eb0ef3b139169f4dcee11b7415e34463874dc2532f1d7f0afac285593077132"
+    }
+  }
+}
