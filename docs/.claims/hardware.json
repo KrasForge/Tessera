@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:93d6c4d4e037995dfcb776ade70e0638aae881e2327b37f6881262d3d26be5e1",
+  "claims": [
+    {
+      "id": "claim_9941d61802874c2eb238dc83225d9b8b",
+      "statement": "The external ADC's data line is wired to GPIO 20.",
+      "evidence": [
+        {
+          "resource": "repo://include/i2s.h#L64-L65",
+          "version": "repo-lines-v1:sha256:a315a03232d8a9cd2a53bab37ec91c577059b9bfa86bfcabbcfbcbc07da56dc3:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDU1NTRkNTZmMjUwNzViYWVmYTAyYTkyNzUwY2NmZWU2MWRiNDk1MGYyMTkxNWYzYzY3YjQ2YTc2NzMyYmZkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGYzNWRhZTIxYjNlMGFmZDk4MjUwM2FkYzliMmFiNDdkMTkxYjU1MjAzZjU5ZmY3ZTZhOWU4OTBhN2ZlMjExNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDcxZTE0NDgxOTU2ZDdjMzE1MzM5MGJhNDIxOWZkZmUzZTJiM2Q4MmZkNjg2NmI2NTUzODg1MzBhNWJkZTU4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzMyODkyZDE5NWVkMDE3OWM2MmNjNTBjOWY4NmUxMzllYzJlY2EzMDZiNzc2MjdhYzU3ZjJhMTY1OTg4ODA2MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7fd20cca13af45078c14ff9b05a89e06",
+      "statement": "CV calibration holds the code at 0 V, the codes per volt and the base note.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/cvgate.h#L31-L33",
+          "version": "repo-lines-v1:sha256:5c5bbbf9971fed8ded39b9cf5c96b55b9e79a6b5542fa1e9039bcdf5d2f04c1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTBmODRjMjMxNzhhODcyYjg4OWQyMGU4ZDhkZDY5ZTI3ZWZlZmU4MDI4Njk3NjI3NDY0Y2Q5OTU1MmUzNWJkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGYwMjBhNDMxYWY5ZTg3ZjBlN2Y3YzM1NjliMDAzZGVhYjUzZWRlODRjNWQyODdhNzEwMmIyNGU4OTVmY2I2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTQxMDk2NTg1NmE2NDYyM2MyMGYwMWUzNzk2ZDhmODJiODc4NmQyMzY1ZDBkYTJjMjhmYzUwZDJiM2JmNTNiZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTRjYmI0NDUxYjg1NjczMDYxZjE0M2MyNzI5ZTY1MWMxNjEzMTQ2NzM2ZDRhZjJjYWU2MjlkZjFjMTdhMjE5NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T00:19:46.718Z"
+  }
+}

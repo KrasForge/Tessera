@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:75cba96dfc091c4abefa945dad1a53cde03885c5712bb5bc3a3fa2376f4d7d8e",
+  "claims": [
+    {
+      "id": "claim_4a7c200f55d14997a13d7bc3326d593d",
+      "statement": "The workstation runs a 64-sample frame at 48 kHz unless SESSION_FRAMES and SESSION_RATE are set at build time.",
+      "evidence": [
+        {
+          "resource": "repo://tests/arm64/virt/session_main.c#L28-L36",
+          "version": "repo-lines-v1:sha256:45e7c0abcd2f5d9c97e3ad0ceeeb93fb31879f19b71b9692b8fac5bc0fa7f310:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE5NzkzZThhNTMzY2YzMWRjODk0MGE2NWI2ZDczMTJiYjQzODhjZTIxZjI4YjRjYWQzOTYxNzEzOGZhMTAzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk1NjEyM2Q3Y2E5ODUyMGYwZjk0YzkxNTZiZGQzNGFiODQzY2ZmYjFjYjdkMDc3Mjc4N2E0MTkyOWNiMzVkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODM1OWVmNGRiMDQwODc4OTc3NjUwNGY0NWUwMmYxNzJhODljYjJkZDNjYjU3MmM4NGE2ZGYxMTUyZWQwOTRhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjg2NmRlODEzNDM0MTkyYWNiODQzZjlkMTIwZTUyZmNmOGM4M2VmNjkwYWMxNTU5MDFmMDZkNDVmMzZkYTRmYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d7d09316abef478f977a6a2bd255318e",
+      "statement": "The interactive workstation gives plugins CPU1 and CPU2 only; the automatic test uses CPU1 to CPU3.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/audio_session.h#L57-L58",
+          "version": "repo-lines-v1:sha256:9c6be14386d64d2efac7b20b882c2d41ca3bd39f215d2b0d01041f66fe4935f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGRjODU4ODgzYTY4ZDJmNTMzMjQ1MTQ4N2Q1NjRjYWU3MDc2ODI4OGRhOWI0ODgwZTQyZTkwNWVmOGNkODZmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTM0ZjNlNTllNDA1MDQ0ZWQ4M2FjY2NlN2JlYTZkMWJjNmZhODViYjE5Y2I2YzM0NGVkODY5NjMxYTlhNTQxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODIzOWQ4ZmZjYjMyODM0ZjBjODlmYWVjMjJlNDMyMTgxNzdiYzE0ZWE0MGI2YTVmNGEwZGM1M2IyMWVhYWY0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDA0ZmZlNzUyZDcyNmM0YTU0OTMwZDJiYzUwZTBkODQwNjE5Y2VjOGNlYjVhNThiYzIxZmI3NDliYzQzMjNkMyJ9"
+        },
+        {
+          "resource": "repo://tests/arm64/virt/session_main.c#L290-L297",
+          "version": "repo-lines-v1:sha256:d9e4570b4a72a87d6a27cecd1dc006957ef77b9e0c761a667dea9a7e025926b2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWE4YTU3MDhmMDQ2NmI5MTQ3MzFkOTA4OTExNjNhM2FlNjJiOWQ1NDMxYjZhYTE1MDBjZDAxMDVkMWJmOWRiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjFhMmRiYjJkYTM2ODI2OTdhM2RiZDZlYjBjYmIyNzgzODY2MTM0MWI1MjU3YzYzNzk5MGRmZDBmZTJhYmM2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGVlZDk4NzFjNTBjNDJiZWY3NzI4NGIxMjhjN2EyNzE2OWI0YmMwZGEyMGQ3ZDM1YzcwMTJmNmEyNDA1NTU2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2ZhMDFlN2E0Y2Y1ZDVjNGVmNzQyZTJiYmZjM2FmNjg4NmVkZGU5NjdlN2U2ZDU2MzZhMDNiYWFjNDc0NTUxOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a3da8a8fbac4d86b500443c5d5efc09",
+      "statement": "run-arm-workstation boots a four-core Cortex-A72 virt machine with the serial console on standard input and output.",
+      "evidence": [
+        {
+          "resource": "repo://Makefile#L3206-L3208",
+          "version": "repo-lines-v1:sha256:23d78983ee527c1476b428d13a191e63fc573c9fac7d0d101ea8f0d662236d86:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjljZGZkNWZhODgzZjhhZDRlMTkxZjI1OTg1NTFmNWEyMjYzZWIyM2YxNDU2MDI3YzNlN2MwOGQwYmVhNTQ1ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODMzZTNkNDMzMDQ5OTUxNmJiMDVmYmNmYTQ0NzMyOWE3MGMwNjk0NTI0YTRhZGY5NDYxYzE2YjdkYWFmNzk0ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTJkMDQxZTc2OGI4NTI5Yjg3NjRmMmM0ZDA3OTJjOGIwMDk3NGY1N2IzMDYzYzYxNDhhMjBiNmQ5YjFhYTcyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTY0NmQ0YzJmNDg1YmMxNmY3NWNlYWUyMmE2NjQwOTkzNGNkN2Y5N2Y2YzdhYjhhNGFlMWI0NzdjMDc1ZDE0MSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T00:19:46.718Z"
+  }
+}

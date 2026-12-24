@@ -49,7 +49,7 @@ Rust (or calls the C library via FFI).
 
 The library is `no_std` and target-agnostic. A plugin crate is built as a
 `cdylib` for the bare-metal aarch64 target and links with the plugin linker script
-(see [`../../plugin.ld`](../../plugin.ld) and the C SDK's
+(see [`../../tessera.ld`](../../tessera.ld) and the C SDK's
 [`Makefile.template`](../../Makefile.template)); the plugin crate supplies its own
 `#[panic_handler]`.
 

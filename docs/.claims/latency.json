@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:bcead4cbd50be876c67b003bcca289f51bc055874cc74c190949f646d0a25e9d",
+  "claims": [
+    {
+      "id": "claim_0b0666b4af8a410a9fbee5ce16d0407a",
+      "statement": "Callback intervals are kept in a window of 1000 entries.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/latency.h#L22-L22",
+          "version": "repo-lines-v1:sha256:9c4d4262f83615448b1fdd4c62d657b024e052888e0442abd26c0ae115899a42:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWM0ZDQyNjJmODM2MTU0NDhiMWZkZDRjNjJkNjU3YjAyNGUwNTI4ODhlMDQ0MmFiZDI2YzBhZTExNTg5OWE0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWM0ZDQyNjJmODM2MTU0NDhiMWZkZDRjNjJkNjU3YjAyNGUwNTI4ODhlMDQ0MmFiZDI2YzBhZTExNTg5OWE0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWJjODhjZWY4ZjM4ODE0YWVmMTgxYmIyNmYzYTNiOTQ1YTE3NzJmYjQwODQ4MWQyZDQ2MWRhMDk4ZjgyZDU5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWNkYzZkMTU5YzcxZDYzNGQyYzU2NjdjNmU2NDZkYTgxYTM0NWU3YTQzYzBmM2I4Y2ViN2UwNjEyMTEzZGYxYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5a47dbf32084caeb452ea67ec40435c",
+      "statement": "The deterministic mode runs QEMU single-threaded with a fixed instruction cost; wall-clock mode uses multi-threaded emulation.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run_qemu_timing.py#L48-L52",
+          "version": "repo-lines-v1:sha256:f9c5d7583e9403dbb5a07ba1a9d99575401fea935b7613cd3fc35cd210b113f7:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjYTg2NThjMTAxMmRmMDljOGVmNzBlNzA4ZjgzOGFmYmNlYTNmYzg0OTcyZmY1ZDllMDQzOWIxZmQ1NmI0YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NkMGM4YjJkNDQxNTYyMmYwMTM4MmI2YzE5OTk2ZDBhNGUwNjY3OTI4YTQyNjhmYWY4MzljNGRkYThiMTIxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmYwZjA4OTFlODViMmU5ZjY5ZjBjZDYyZmRjODQ0YzAzOTYwYTFjZDFmMzI2OWJiNjMyYjJkZjYwOWY5NmI3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2RlNjM5ZGIyZmE4YzBmM2UyYzVhOTRkNTE3MmFjZWRjNGMyNTYzNzY4MzFlMTU1NjFjYjJkODQyNWE5NzkzYiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T00:19:46.718Z"
+  }
+}

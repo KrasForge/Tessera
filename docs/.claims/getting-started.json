@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:21ec4c2fcb4bc2bbd96f9a94f5f643973d15430b223c79ac9eb8f7a0a4d281f5",
+  "claims": [
+    {
+      "id": "claim_9efd08db717d4b06854fc3a8c0b717f0",
+      "statement": "The build script accepts the example only if it is an AArch64 ELF, exports the five ABI symbols and has no undefined named symbols; CI runs it.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/arm-build.yml#L744-L744",
+          "version": "repo-lines-v1:sha256:fce1b19acf2bf746b84faf57564ef19ba6e4e18a14725f7788573c0da2f2fb40:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmNlMWIxOWFjZjJiZjc0NmI4NGZhZjU3NTY0ZWYxOWJhNmU0ZTE4YTE0NzI1Zjc3ODg1NzNjMGRhMmYyZmI0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmNlMWIxOWFjZjJiZjc0NmI4NGZhZjU3NTY0ZWYxOWJhNmU0ZTE4YTE0NzI1Zjc3ODg1NzNjMGRhMmYyZmI0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGYyZjQwY2M1MmExOWI0NTFkMTg0ZjlhN2FjYzFmMTE3NDcyZWZkN2UyY2MwNjlmYWVkZGZhMmE5ZTMwNWM4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzdkNDAyYTU1NTQ2NTZmMTQwYjdmYzY1MjY3NmEwMDFmOWMxMzg4ZjFlMGNkMjRjNTEyYWU1YmM4NTUxMjMzZiJ9"
+        },
+        {
+          "resource": "repo://scripts/build-example-plugin.sh#L21-L39",
+          "version": "repo-lines-v1:sha256:c559ccf8bd49ffd5df40347a72f95cec33e7345092888c84d113b1efdf4285f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNzJhZTIxZTU4MmM3ZjI1MDM2Y2I4NGRkMjE3ZGIxMDg2MDJlMDc0YTFjYTRlNzM0YWJmYWQyNzA0NWFiNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MGE1NGQ4NjhkMDBjNWI2MTEwNTY2YzMwNzdjMTIxZmRjNWVmYmQwM2FiZDg0OTM5N2IxZDA5NDNmOWI5YzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlNTY3YThjZGY1ZGI3MzI2YTYxNGI0ZjZmODAyOGVhN2RmYTBjNDNkOGFiZjMwYjg1ZmNjOTg2OWVlZmNkOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4710b9bd5de44e3792b2c03ca56fc86b",
+      "statement": "The loader reports a missing file, a bad ELF, a wrong ABI, a disallowed import, an exceeded quota and a timeout as separate error codes.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/plugin_mgr.h#L56-L65",
+          "version": "repo-lines-v1:sha256:8efe7ae5120587f43d1c34c35642fb78bf2099c093171d47321bc48a4cfebf43:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5YzUzOTUxMmJhMjdkOTFjOTVlMTY1NmU1NDViNzg0MmQ4NWIwYzUwMTg5NzczOWE4YjYyMzZmNWI4YWExYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMWQxOTQ3NTI0ZmMyNjJmNzdlMTcxNzI0MzZlODU3OWMzYTQ3MzA0YjNkOGNjMWI4YjI2N2E1NTE0ZmRlZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmYzk3MGJlOGQyMTIwY2VmOTFmYzk2NjdjMzM3NWM4MmJkZjdlNTMxOTJlYTU1Y2ZjYWRiNjNiY2JiNGYzMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmYzZjMWM4NmQ1MmM0MzlhN2U5NzdmMjVhYWUzNTUwYWU0M2MxMmJhMTdjOGZmNDg5YzY5NTI0ZmM3ZjRkMTMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T00:19:46.718Z"
+  }
+}

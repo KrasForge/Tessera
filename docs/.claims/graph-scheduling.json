@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:5eaabcd2674a969471e33717d0b64e2b5193e2008661b4c3020f46284619a2eb",
+  "claims": [
+    {
+      "id": "claim_37412894ba0d4d00b712c30a17830383",
+      "statement": "The workstation planner places each job on the allowed core with the earliest finish and adds the handoff time for a producer on another core.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/temporal_multicore.c#L36-L53",
+          "version": "repo-lines-v1:sha256:7ad1fe9954d9a00031dddc95db750caec0454a1d53b1b9e78ca598ddc5026b90:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMGNiNmZkOGJmYWE4YTRlNGZlYjc1MjRlZGNhNWNkZDg0YTliZDRmMTY4ZGE3ZmI3YWQ0MTgzNGY3N2I0MDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1ZmE1NjUxMTY5ODVkNGMxZWU0N2E5YWNhZjVlM2UwZGVjNmVjNTA5OWY2MmYwNTA2N2IyMzVlNmFkNjUzODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2MTEyMThhNDhhODUyZTJjMmJlMjVjNjVkZWFjOWRhMzAzYjNkZjc3MjdiZWFkNDM5M2JhMDkwNjUzNWUyMjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5b7f6585dc4047d78e88ecb101f77a8d",
+      "statement": "Cross-core dependencies are resolved in the same frame: a worker waits until the producer has published this frame or until its own budget no longer fits.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/temporal_multicore.c#L163-L171",
+          "version": "repo-lines-v1:sha256:7ccb441eb13fa2d305e5bbf5207a10d5236209cd5567bb70511b3e891bbe7e08:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJmZjE0YzA4M2ZkYzViMThlODc2NjJjZTlhYTRiZWU0OTZhZDBjMTY1NzVhMzQ4MDIzZjgyZGUxMmI5MDIzMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2UyYzkxZWQ2NTkzMzlhMGYyMmUzZDc3YTE5ZjRlMzFiY2EwODg5NzMwZTYxZmM4MWM4ZDU2MWUzM2IwMzg2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDYyNzg0YzVhOTQwN2VjOWI3NzZkZmJiZTZhMmY4ZGQxZDdlMzliZjQzMDU3YjhkM2U0MWZlZTBiOTY3ZjE2YSJ9"
+        },
+        {
+          "resource": "repo://arch/arm64/temporal_multicore.c#L210-L227",
+          "version": "repo-lines-v1:sha256:3d3fe643764816cdc85c30ec1d862c2029834be1bf73068fe9799f0aa3e89f0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiYzA5MTAwZTI3MjQzYmQ0NDVlMTE3ZjBmNjBmYmViMmM1NWYzZjE3NzM3ZjVlMDcyMDM5NWM4OTZiMjE2NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyMGQ1OTI4NGRjOTlmOWU1N2U5OWIwMzg1YzExMzQ4YWI2YmE1YmNkZTZkOGM0YTNhOGFlNzBkMTg4ZTJkZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlNzM2NmY2YjQxZmUyODc0MzczMmNlNTcxNDFjOGY3OTY0ZDk0MjZkZTNmMDk0NjcxZDIwY2M3MTY1MzdkZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwMjMxN2ZhNDAwNjdkYTY1YmJhZDczZDQ5ZDg4Mzk2OGVhZWQ1NzViMzQwNzA4MzBlNTU2YTQ5NzFjNWQzZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_00553ec8c9334c87a6866323a4cb202d",
+      "statement": "The older planner delays data by one block on a connection between cores, and workers do not wait for each other.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/graph_sched.h#L14-L21",
+          "version": "repo-lines-v1:sha256:5b28d47086bfda577abbd1e5faa4c3ea12c4fa9f44889be73394430aca12d012:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY3M2I3YmMyMDg5YjNmMjUwMDhlZTczM2E2ZTc2ZjExMGZkMjY4OTNmZWY4YTdmYWY3YjljYmY0MTU0ZjZlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZjNjM5NGE5MDU2OGY2MTA5ZDQ0Y2U5ODM2MDdkNGJiZTdmNzY5YTRlMWVlNDgxNjlmYmIwMDA0MzI0MGY4NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQzMTk4N2M5NzEwY2VjOGM5MzgzYTc1MTI2MjZlNDhiMzdmNjZhZmNlMzFlNGY3MWRhY2FhMzhiM2Q2NThkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTU5ODA2ZGI0ODkzNjkxNGI4ZjNlMmUyZmIwN2ZkZGZiMjBjYzA0ODRjMDBjZTQ1MjE5N2EwYzljYzQ3NDE2MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e0e5ec0e8bf45a694cafdd2dbe7b83c",
+      "statement": "A busy worker causes the frame to be counted as skipped instead of making CPU0 wait.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/temporal_multicore.c#L373-L380",
+          "version": "repo-lines-v1:sha256:e2ff6dbf2ecd80077e7d11e9fa567cf96624a8759655a6458eb784d18cc0c77a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNiYjc2YTdkNjdjMTI1MzI5NjE3YTc1ZDRiYzViMWRhYjE0NzhkZDgyMGRjYTU5ZTRlMzViNTU2OTA1YTM2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2FlOTBmODkyMGQ5ZDIyZWQxN2YxYjgxYmVmNGVhM2RhN2RiZGViMTMyNDMyNWQ5NTYzZTFmOTMxOGI0NGQzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjEzZTg2YzNjMjUzYmRkOTkzNzQ0MTVhNWUyZmNjZThmZjI1MTdhMjNjYTVhOWJmNTZkNzkxNzJhNDNiN2MzMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee5a37cb43d94106bfffa7deca3942ca",
+      "statement": "CPU0 collects the previous output, swaps a pending graph when the workers are idle, and then starts the frame.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/audio_session.c#L630-L656",
+          "version": "repo-lines-v1:sha256:8b5df1ea372dd9f53367dd8c168d457cc11b7bac65629a0a7683369cce7dd692:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2Nzg0M2I5YjU0YjIwZGY0OWQwOGVkNzM2YWIyOTFlMDI4YTc2YmM0YzE1ZTY4OWU3Y2IzYzQxODFjNTg2MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxYTEwODAwNDdjMWJmZjllOTcwNzg3NGJmMjRiMGFiOTM0NzhiOWVhNjRkZDcyMTg5ZDkzZDE5ZjM3NWJhOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2NGY3NTZiNjA4ZWMzODBkNjQ4MDk2MGI1MzI2YjIxMTUyYmFjZTY2OWI1MDAzZjg3NDc2MTc3YmQ2Y2Q3NjMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T00:19:46.718Z"
+  }
+}

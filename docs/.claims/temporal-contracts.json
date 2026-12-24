@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:022a56705fe8422b82c08ac133a20ff168386e1f580f924855615d1ebb35b84a",
+  "claims": [
+    {
+      "id": "claim_eb160f272ee94d52b4300f4aa5d1d3ef",
+      "statement": "A same-frame producer's period must divide its consumer's period, and it may not have a lower criticality.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/temporal.c#L85-L87",
+          "version": "repo-lines-v1:sha256:170943dae40a4d0ef22bba86378da889161b88f1364746d1397f9cbce6c21a53:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGI1YmY3OWMwYTFhMWI4ZTA4M2ZhNDU5MzJjYmQzMDlhZTA1MjE1OWIwYzhhYTM1YjM3NzcxODE4MzhlZDcxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTU1MDk2ODBlZTE5ODAxNzQxZmQ1NzY4MDhkMThjNTcxMjM0OGE5NzcxNzQ1ZmUzODYyZmZhOWQ1YTc2NjBhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk1MjdjODI5MjQzOTRmYmFmYTNhYmFjYjY2MGUxNjA5YzkzMTEzZjQ3OTY2OTBhN2I2OTE4ZTZjYmZiNWZmNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGNiYmMwMzAzMTdlZjg4YTZmZTA0YjJlYTc4NWY3MzJmYzExM2VlNTY2MGM3OGE4YzU5NTE0ZTExYmU0ZDczOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a363bbd604f244cc96ef77d5b6053114",
+      "statement": "Admission sums the frame and job overhead and the budgets of hard and soft jobs in execution order, and rejects a job that ends after its deadline.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/temporal.c#L112-L123",
+          "version": "repo-lines-v1:sha256:49561e6889a1c8e51576c9ff98a2fb77bd2893179c557882798e8d0bed76134f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3ODY3NzMyMjRhMTliNDQxZTg2YjRkZjVjNGMxMDdkNzhiYTljMDNhZWU1OTRhMjdkMTMwZTRkZDQ4NjAzN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1OWNlODU1MTgzNDg3N2NiZmNiYTMxMzY0Y2QwNzAxMjM4ZDJlYzE5MjVkNTU3MWIyNGU3ZjZhZTkwZDkzZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhZGM4OWNiOGQ4MGVmMWZlMWNhNzc4MDNmZjE3NjAyZjQyZDNmZGE4MTE2MmFiZmM5NWRkNzUyZDI2ZTMxNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3NDc5ZWZlYmRkODA5ZjMyZTY1ZTI3OWQ3ZWE0YWFiZjU4ZWEzYTVkN2Q1ODAzZjU4OWQ2ZjhhMjJhMTBjZGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_777c924054794397a5f45112537db05a",
+      "statement": "A job whose budget no longer fits is shed and does not count as an offence of the plugin.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/temporal.c#L282-L289",
+          "version": "repo-lines-v1:sha256:5fcc7932a6eb4d2b9d36c85a3b78967a00956dd6d188819e6e009ba001fff8a9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZmNjhiY2YwM2E1MDAwMDhiMmRmNGM4NTIyZWI5MDIyMzViMWI1ZTFkYmUyNTlkYjcxN2UyZDY3MWFkZDlkOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmE4YTcwYTY3NTI5NGEzYWUwMTc3ZTI2MDNiYjU4MDEwMWU1ODFmN2MzNzQyOGRhNjZiNzdmY2E2ZmJmZWYyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA5ZGMzMzNiYmZlMmQ4MmVkMDU1ZTQwOGU5ZTFkMDY4Yjg5NjdhYTBiNWVlYzU1ODBhMzM2YWJjMzQzNmFkMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d328deb428c842bfaf2f0fea8b00323c",
+      "statement": "After an overrun the plugin is killed for the kill policy or when the strike limit is reached; degrade skips future releases; any other failure kills it.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/temporal.c#L298-L315",
+          "version": "repo-lines-v1:sha256:f0c7d4331c3e1ac3d4baadab80f5e66d276d060d86ff4cb5e675d33c9ae8ee6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmODRhM2RiZTVhOGZjYTAzMjhhY2E2YzZiNzM3YzJmZmZlYTgzNWIyODBiNmQyZDlmOTU0YjZhNjM4ZTU3NjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiM2MzNGIxZjA4MWE2ODA2Njk2OThmNGJlYTExNmFjOTkwYWMzYzg3YjlmOWE5ZTY4OWFlOTVjNWYxMmMzOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhNzNkZGRhMjc1YzY1MjhhMzY2MjJmNmMzMWEzODZlMjA2YWE4YWRkMzYyODhjMTNiNjE0NmM1ZTc1MTAxOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkMWVhOTY4ZTgwMjE1N2U4NDBiNDY3NTY2ZTkyYTQ4ZjE4M2Y0NGQ2YzkzNDc5NDM4YzAyYjAzOGIwZjhmOGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a6cee2098c4e4defbb39cd62edb216ea",
+      "statement": "Degrade needs 1 to 1024 skipped periods and is not allowed for hard tasks.",
+      "evidence": [
+        {
+          "resource": "repo://arch/arm64/temporal.c#L58-L60",
+          "version": "repo-lines-v1:sha256:7e0c537532547288ae84de0d9731a7e650080e590b4fb82ec1135b51ab0fb37f:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk5OWYzZGNlMjk1MTIzMmYxZjZkODQxZGM2MTRmMmQxNWU1NjMwNzNkMDAyZjhjMTY3ODBhYTI3MTZiM2RjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ5MTgxZGRlMzI5ZGUzNjRiMjJlZGE5NTYxYWM0OGMyMTM1M2VhMzVlNjAyODQ2Yzk0NTVjMTA5MGQ4MDM0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTI4NGRjNDAyMWRlYTEwMzA0MGZlMTQyYWEyOTQ0ZGY4NmQzZDc2ZDlmZTY2ZWJhNWUxMWViNGVkN2MxZWJlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjYwNjc3ZDI4MmYwNDExNjQyZWYxN2M5Mzk1NjM3NTRiYzIyYTE4NjhkYjMyZTI0ZGQ1MWRlNjg5ZDI2Yjk0ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a861cfeb193646228661d9d14a3dc2b2",
+      "statement": "The workstation declares 100 us of frame overhead, 40 us for each input and output step and 20 us for a cross-core handoff.",
+      "evidence": [
+        {
+          "resource": "repo://tests/arm64/virt/session_main.c#L287-L289",
+          "version": "repo-lines-v1:sha256:deed9871c50c42bef77284b128c7a27169b4bc0da20d7d35c7012f6a24055569:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWZlODEwOTVlZjg0NWJlODg5MTE1MDliZDEzNjM3ZDFkYjNlZTMyMjM5MGUzMTZkYjFjMmU1ZGMwZmIwOThlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQ5NjI5N2ZmNjYxYTNkNWJlOGRmYTU1OGM5Y2I3YTU4ZDMwMTRlZDJiZWJiNWFiZGEwZmFmZTVlODgwNjE5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTJlNDFlODBkYTZiMTBmMzYzM2FlODNiNmJmMGI1NjY3YzQxZGJjZWM0MzRjNWYxNzIyYWVlNzgxMzM3Yzk2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGYwNWUzYWMwZDA2YjA2MWYwZjEyZjYxMWYzZDJhM2VlNTJlNzRkYzMxYjhlM2E1OTkzMDNiN2UzYjUzOWY5OSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T00:19:46.718Z"
+  }
+}

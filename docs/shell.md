@@ -1,130 +1,79 @@
-# The Tessera serial shell (M13)
+---
+type: reference
+title: "Serial shell"
+description: "Every command of the workstation shell, contract syntax with its defaults, error messages, and saved sessions."
+tags: ["shell", "commands", "sessions"]
+verified:
+  - by: openwiki/0.11.0
+    at: 2026-12-24T00:19:46.718Z
+sources:
+  - id: openwiki-source-57f965e08caf082ae0f1eb22
+    resource: repo://arch/arm64/audio_session.c
+  - id: openwiki-source-89a7b9ea46d638ab830ce793
+    resource: repo://arch/arm64/session_shell.c
+generated: { by: "claude-code", at: "2026-12-24T00:19:46.718Z" }
+---
 
-Tessera exposes an interactive control shell over the serial console. With it a
-user builds and drives the audio graph, tweaks parameters live, and saves and
-restores patches, without compiling any C. The shell is the human front end to
-the same control plane the syscalls expose (issue #30) and the patch format
-issue #40 defines.
-
-- The shell **core** (issue #80) is the line editor, tokeniser, and command
-  dispatcher: [`arch/arm64/shell.c`](../arch/arm64/shell.c).
-- The original **graph and patch command** issue fixtures (#81/#82) use
-  [`arch/arm64/shell_graph.c`](../arch/arm64/shell_graph.c). The production
-  multicore workstation registers the corresponding managed commands in
-  [`arch/arm64/session_shell.c`](../arch/arm64/session_shell.c), so serial
-  control goes through the same frame-boundary session engine as M11.
-
-## Commands
+# Serial shell
 
 | Command | Meaning |
 | --- | --- |
-| `help` | list every command |
-| `load <path>` | load a plugin ELF (e.g. `/sd/sine.elf`, `/rd/synth`); prints its pid |
-| `unload <pid>` | unload a plugin and free its resources |
-| `wire <src> <dst>` | connect an edge; `dst` is a pid or `dac` for the output |
-| `unwire <src> <dst>` | remove an edge |
-| `set-param <pid> <id> <value>` | set a plugin parameter live; `value` is a decimal (converted to float) or `0xHEX` raw bits |
-| `ls` | list the graph: nodes (with names and params) and edges |
-| `stats` | show the audio summary and per-plugin service times |
-| `patch save <path>` | serialise the graph, wiring, and params to a file |
-| `patch load <path>` | rebuild the graph from a saved patch |
-| `patch ls` | list patch files on the SD card |
+| `help` | list the commands |
+| `load <path>` | load a plugin; prints its pid |
+| `unload <pid>` | remove a plugin |
+| `wire <src> <dst\|dac> [feedback]` | connect; `connect` is the same. `feedback` uses the previous frame's data |
+| `unwire <src> <dst\|dac>` | disconnect |
+| `set-param <pid> <id> <value>` | decimal number, or the raw bits as `0x...` |
+| `contract <pid> hard\|soft\|best ...` | set the [contract](temporal-contracts.md) |
+| `cores <1..3>`, `pin <pid> <1..3\|auto>` | number of plugin cores, and a fixed core for one plugin |
+| `ls` (`contracts`) | graph, cores and contracts, with times in ticks |
+| `stats` | counters of each plugin |
+| `start` (`run`), `pause` | start, or stop and wait until the cores are idle |
+| `clear` | unload all plugins; files stay |
+| `patch save\|load <path>`, `patch ls` | saved sessions |
+| `wait <frames>`, `inspect`, `quit` | only in the QEMU image |
 
-Bad input never faults the kernel: an unknown command, a missing or malformed
-argument, or a backend failure (bad path, ABI mismatch, unknown node, corrupt
-patch) each prints a single-line error and leaves the graph untouched.
+The workstation has two plugin cores, CPU1 and CPU2. The third is used by the automatic test image.
 
-## Session: build, tweak, save, reboot, reload
-
-`make -j1 test-arm-m13 CROSS_COMPILE=aarch64-linux-gnu-` is the complete M13
-software gate. It retains the original issue fixtures — including the real-UART
-#80 reporter-interleaving test, the #81 `synth -> filter -> DAC` console build,
-and the #82 console save/reboot/reload test — and also drives the production
-multicore workstation through two independent QEMU processes.
-
-The production cold-boot runner uses an explicitly declared 12 kHz / 240-sample
-(20 ms) QEMU functional profile and executes this flow over the real PL011
-console. The longer emulation frame separates shell/session correctness from
-host-scheduler timing; every missing/skipped frame and plugin offence is still
-an acceptance failure. The 48 kHz / 64-sample stress diagnostic remains
-separate.
-
+## Contracts
 
 ```text
-tessera> load /sd/SOURCE.ELF
-loaded pid 1
-tessera> load /sd/GAIN.ELF
-loaded pid 2
-tessera> wire 1 2
-ok
-tessera> wire 2 dac
-ok
-tessera> contract 1 hard 2000us deadline=17000us policy=mute
-ok
-tessera> contract 2 hard 2000us deadline=19500us policy=mute
-ok
-tessera> pin 1 2
-tessera> pin 2 1
-tessera> set-param 2 0 0.5
-tessera> start
-tessera> wait 128
-tessera> inspect
-tessera> patch save /sd/LIVE.TSP
-tessera> patch load /sd/MISSING.TSP
-error: file not found or storage I/O error
-tessera> pause
-tessera> patch ls
-patches:
-  LIVE.TSP
+contract 1 hard 4ms deadline=15ms policy=mute
+contract 4 best 5ms period=2blocks policy=degrade skip=2
 ```
 
-The test exports only the FAT-backed storage region, exits the emulator, starts
-a new emulator process with no preserved process memory, then continues:
+After the class come `budget=`, `deadline=`, `period=`, `policy=`, and `kill=N` or `skip=N`. The first value may be the
+budget without its name. Times end in `us`, `ms`, `blocks` or `ticks`. What you leave out keeps its value. Each
+option may appear once.
 
-```text
-tessera> patch load /sd/LIVE.TSP
-tessera> start
-tessera> wait 64
-tessera> inspect
-```
+A newly loaded plugin is `soft`, with a period and deadline of one frame, a budget of an eighth of a frame, and
+`policy=strikes kill=3`.
 
-The restored PCM hash and samples must be bit-identical to the first boot. The
-runner then injects malformed, partially loadable, and incompatible session
-files; each `patch load` must emit exactly one error line, retain the running
-graph and keep producing the reference audio. A live `set-param` after restore
-must change the real plugin output, and `ls` must show the current parameter bit
-pattern. `patch ls` lists session files only, not the plugin ELF inventory.
+## Errors
 
-`wait`, `inspect`, and `quit` are QEMU observation/lifecycle commands. They are
-not needed to build, edit, save, or restore a patch on a physical system. The
-storage in this acceptance test is a memory-backed FAT image; physical SD and
-I2S acceptance remain part of M10.
+Every error is one line, and the running graph stays as it was.
 
-## Sharing the UART
+| Message | Meaning |
+| --- | --- |
+| `not admitted: pid=.. required_ticks=.. available_ticks=..` | the graph does not fit; the two numbers show by how much |
+| `incompatible dependency, rate, or criticality` | for example, a `soft` plugin that feeds a `hard` one |
+| `plugin load/callback rejected` | see [load errors](getting-started.md#when-a-load-fails) |
+| `invalid session file; previous graph retained` | the file is damaged |
+| `boundary swap accepted; completion pending` | the change was handed to the audio core, which has not confirmed it yet |
 
-The original #80 QEMU fixture keeps CPU0 exclusively on audio, runs the shell on
-CPU1, and emits periodic `audio_latency:` lines from CPU2 through a whole-message
-UART lock. Its acceptance check proves the reporter and interactive responses do
-not tear while CPU0 records zero overruns.
+## Saved sessions
 
-The production M11/M13 workstation reserves CPU3 for serial control and keeps
-file I/O, ELF parsing and UART output off the audio IRQ. Runtime statistics are
-available on demand through `stats`; DSP workers remain on CPU1/2 in the
-interactive profile.
+A session file (`.TSP`) holds the plugin paths, parameters, wiring, contracts and fixed cores. It does **not** hold the
+plugins, so their files must still be there.
 
-## `prof` - per-plugin profiler (issue #129)
+Saving writes a temporary file first and then renames it. The names `/sd/TESS_TMP.TSP` and `/rd/TESS_TMP.TSP` are
+therefore reserved. Loading checks the file, then the schedule, and only then loads the plugins beside the running
+graph. If a step fails, the old graph continues. A file made with another sample rate, frame size or timer frequency is
+refused.
 
-`prof` reports where the CPU goes, aggregating the M12 per-plugin service-time
-snapshot (`arch/arm64/plugin_time.c`) into per-plugin load and graph headroom
-(`arch/arm64/profiler.c`):
+`make test-arm-session-console` saves a session, starts a second QEMU with only the disk image, and expects exactly the
+same samples.
 
-```
-prof: pid=3 runs=2400 mean=334us max=352us load=33.4% overruns=2
-prof: pid=7 runs=2400 mean=120us max=131us load=12.0% overruns=0
-prof: total load=45.4% headroom=54.6%
-```
+In QEMU `/sd` is a disk image in memory, so it is lost when you quit.
 
-`load` is the mean service time as a fraction of the block period (per-mille
-internally, shown as a percentage); `headroom` is `100% - total load`. The same
-numbers feed the on-device meter (Theme E OLED UI, #121). The aggregation is
-pure integer and off the audio path; covered by `make test-arm-profiler`.
+The older `shell_graph.c` has a similar command set for the first test images, without contracts.
